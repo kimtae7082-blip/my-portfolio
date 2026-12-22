@@ -1,115 +1,64 @@
 document.addEventListener('DOMContentLoaded', () => {
-  let allProjects = [];
-
   const grid = document.getElementById('portfolio-grid');
+  const projectNav = document.getElementById('project-nav');
   const modal = document.getElementById('project-modal');
   const modalBody = document.getElementById('modal-body');
-  const closeBtn = document.querySelector('.close-btn');
-
-  // 백엔드 API에서 데이터 불러오기
-  async function fetchProjects() {
+  const filters = [...document.querySelectorAll('.filter-btn')];
+  let projects = [];
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const safeUrl = value => { try { const url = new URL(value); return ['https:','http:'].includes(url.protocol) ? esc(url.href) : ''; } catch { return ''; } };
+  const sectionId = index => 'project-' + (index + 1);
+  const openModal = project => {
+    if (!/^[A-Za-z0-9_-]{11}$/.test(project.youtubeId || '')) return;
+    modalBody.innerHTML = '<h2>' + esc(project.title) + '</h2><p>' + esc(project.description) + '</p><div class="video-container"><iframe title="프로젝트 영상" src="https://www.youtube-nocookie.com/embed/' + esc(project.youtubeId) + '" allowfullscreen></iframe></div><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="' + safeUrl(project.demoUrl) + '">YouTube에서 보기 ↗</a>';
+    modal.showModal();
+  };
+  function render(category = 'all') {
+    grid.replaceChildren();
+    projects.forEach((project,index) => {
+      if (category !== 'all' && project.category !== category) return;
+      const article = document.createElement('article');
+      article.className = 'project realm-' + (index + 1);
+      article.id = sectionId(index);
+      const isVideo = project.type === 'video', demo = safeUrl(project.demoUrl), github = safeUrl(project.githubUrl);
+      let buttons = '';
+      if (isVideo && project.youtubeId) buttons += '<button class="btn btn-primary open-modal">영상 보기 ▷</button>';
+      else if (demo) buttons += '<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="' + demo + '">웹 앱 방문 ↗</a>';
+      if (github) buttons += '<a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="' + github + '">GitHub ↗</a>';
+      if (!buttons) buttons = '<span class="unavailable">아직 등록된 결과물 링크가 없습니다.</span>';
+      article.innerHTML = '<div><p class="project-meta">' + esc(project.category) + '</p><h3 class="card-title">' + esc(project.title) + '</h3><p class="card-desc">' + esc(project.description) + '</p><div class="tags">' + (project.tags || []).map(tag => '<span class="tag">' + esc(tag) + '</span>').join('') + '</div><div class="btn-group">' + buttons + '</div></div><div class="project-visual ' + (isVideo ? 'video' : '') + '"><div class="visual-top"><span>' + (isVideo ? 'VIDEO CONTENT' : 'WEB APPLICATION') + '</span><span>' + (isVideo ? '▷' : '↗') + '</span></div><div class="visual-center">' + (isVideo ? 'AI 영상<br>콘텐츠' : '실시간 날씨<br>데이터') + '</div><div class="visual-label">' + esc((project.tags || []).slice(0,3).join(' · ')) + '</div></div>';
+      article.querySelector('.open-modal')?.addEventListener('click', () => openModal(project));
+      grid.appendChild(article);
+    });
+    if (!grid.children.length) grid.textContent = '해당 분류에 등록된 프로젝트가 없습니다.';
+  }
+  function setFilter(category) {
+    filters.forEach(btn => {const active = btn.dataset.category === category; btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', String(active));});
+    render(category);
+  }
+  filters.forEach(btn => btn.addEventListener('click', () => setFilter(btn.dataset.category)));
+  modal.querySelector('.close-btn').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+  modal.addEventListener('close', () => modalBody.replaceChildren());
+  document.querySelector('nav').addEventListener('click', e => {
+    const link = e.target.closest('a');
+    if (!link) return;
+    if (link.closest('.project-nav')) setFilter('all');
+    document.querySelectorAll('nav a').forEach(a => {a.classList.toggle('active', a === link); a.removeAttribute('aria-current');});
+    link.setAttribute('aria-current', 'location');
+  });
+  async function load() {
     try {
       const response = await fetch('/api/projects');
-      if (!response.ok) throw new Error('API 호출 실패');
-      allProjects = await response.json();
-      renderProjects(allProjects);
-    } catch (error) {
-      console.error('프로젝트를 불러올 수 없습니다:', error);
+      if (!response.ok) throw new Error('API call failed');
+      projects = await response.json();
+      projectNav.innerHTML = projects.map((project,index) => '<a href="#' + sectionId(index) + '">' + esc(project.title) + '</a>').join('');
+      render();
+    } catch (err) {
+      grid.textContent = '프로젝트를 불러오지 못했습니다. Node.js 서버가 실행 중인지 확인하세요.';
+      console.error(err);
     }
   }
-
-  // 카드 렌더링
-  function renderProjects(projects) {
-    grid.innerHTML = '';
-
-    projects.forEach(project => {
-      const card = document.createElement('article');
-      card.className = 'card';
-
-      const tagsHTML = project.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
-
-      let buttonsHTML = '';
-      if (project.type === 'video' && project.youtubeId) {
-        buttonsHTML = `<button class="btn btn-primary open-modal" data-id="${project.id}">영상 보기</button>`;
-      } else {
-        if (project.demoUrl) {
-          buttonsHTML += `<a href="${project.demoUrl}" target="_blank" class="btn btn-primary">웹 앱 방문</a> `;
-        }
-        if (project.githubUrl) {
-          buttonsHTML += `<a href="${project.githubUrl}" target="_blank" class="btn btn-secondary">GitHub</a>`;
-        }
-      }
-
-      card.innerHTML = `
-        <div>
-          <span class="card-category">${project.category}</span>
-          <h2 class="card-title">${project.title}</h2>
-          <p class="card-desc">${project.description}</p>
-        </div>
-        <div>
-          <div class="tags">${tagsHTML}</div>
-          <div class="btn-group">${buttonsHTML}</div>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-
-    // 영상 보기 버튼 클릭 이벤트
-    document.querySelectorAll('.open-modal').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const id = parseInt(e.target.getAttribute('data-id'));
-        openModal(id);
-      });
-    });
-  }
-
-  // 모달 열기 (유튜브 플레이어 Embed)
-  function openModal(id) {
-    const project = allProjects.find(p => p.id === id);
-    if (!project) return;
-
-    modalBody.innerHTML = `
-      <h2>${project.title}</h2>
-      <p style="margin-top: 8px; color: #64748b;">${project.description}</p>
-      <div class="video-container">
-        <iframe src="https://www.youtube.com/embed/${project.youtubeId}" allowfullscreen></iframe>
-      </div>
-      <div style="margin-top: 15px;">
-        <a href="${project.demoUrl}" target="_blank" class="btn btn-primary">유튜브에서 보기</a>
-      </div>
-    `;
-    modal.style.display = 'block';
-  }
-
-  // 모달 닫기
-  closeBtn.addEventListener('click', () => {
-    modal.style.display = 'none';
-    modalBody.innerHTML = '';
-  });
-
-  window.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      modal.style.display = 'none';
-      modalBody.innerHTML = '';
-    }
-  });
-
-  // 카테고리 필터링
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      e.target.classList.add('active');
-
-      const category = e.target.getAttribute('data-category');
-      if (category === 'all') {
-        renderProjects(allProjects);
-      } else {
-        const filtered = allProjects.filter(p => p.category === category);
-        renderProjects(filtered);
-      }
-    });
-  });
-
-  fetchProjects();
+  load();
 });
+

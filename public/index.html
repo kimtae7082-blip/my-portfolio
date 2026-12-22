@@ -1,45 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI 데이터 저널리스트 포트폴리오</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="김태윤의 AI 데이터 저널리즘 포트폴리오">
+  <title>김태윤 | AI Data Journalism Portfolio</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <header class="header">
-    <div class="container">
-      <h1>AI 데이터 저널리스트 포트폴리오</h1>
-      <p>데이터 수집 · 생성형 AI · Web App · 영상 콘텐츠 결과물 모음</p>
+  <a class="skip" href="#about">본문으로 이동</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#about" class="brand"><span class="brand-symbol" aria-hidden="true">✦</span><span>Kim Taeyun<small>PORTFOLIO</small></span></a>
+      <nav aria-label="포트폴리오 메뉴">
+        <a class="nav-link active" href="#about" aria-current="location">Home</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+      <a class="header-cta" href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
-
-  <main class="container">
-    <!-- 카테고리 필터링 버튼 -->
-    <section class="filter-section">
-      <button class="filter-btn active" data-category="all">전체보기</button>
-      <button class="filter-btn" data-category="Web / API">웹 & API</button>
-      <button class="filter-btn" data-category="Video">영상</button>
+  <main>
+    <section id="about" class="hero">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">AI DATA JOURNALISM <span></span></p>
+          <h1>Kim <em>Taeyun<span class="gold-star" aria-hidden="true">✧</span></em></h1>
+          <p class="hero-name">김태윤</p>
+          <p class="role">AI 데이터 저널리스트 · 데이터 분석 및 시각화</p>
+          <p class="intro">데이터 속에서 이야기를 발견하고,<br>AI와 시각화로 세상에 전달합니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">프로젝트 보기 <span>↗</span></a>
+            <a class="btn btn-secondary" href="#skills">나의 기술 <span>↓</span></a>
+          </div>
+        </div>
+      </div>
     </section>
-
-    <!-- 포트폴리오 카드 그리드 -->
-    <section id="portfolio-grid" class="grid-container">
-      <!-- JavaScript로 동적 생성됩니다 -->
+    <section id="skills" class="section skills">
+      <div class="section-heading"><div class="ornament" aria-hidden="true"><span></span>✦<span></span></div><h2>My Expertise</h2><p>데이터와 콘텐츠를 연결하는 네 가지 기술</p></div>
+      <div class="skills-grid">
+        <div class="skill"><div class="skill-icon" aria-hidden="true"><i class="symbol-bars"><b></b><b></b><b></b><b></b></i></div><h3>Data</h3><p>Python · MySQL · OpenAPI</p></div>
+        <div class="skill"><div class="skill-icon code-icon" aria-hidden="true">〈/〉</div><h3>Development</h3><p>Node.js · FastAPI · JavaScript</p></div>
+        <div class="skill"><div class="skill-icon" aria-hidden="true"><i class="symbol-chart"></i></div><h3>Visualization</h3><p>Power BI · Plotly</p></div>
+        <div class="skill"><div class="skill-icon" aria-hidden="true"><i class="symbol-play"></i></div><h3>AI Content</h3><p>Runway · HeyGen · Premiere Pro</p></div>
+      </div>
     </section>
+    <section id="projects" class="section projects">
+      <div class="section-top"><div><p class="eyebrow">SELECTED WORK</p><h2>Featured Projects</h2></div>
+        <div class="filter-section" aria-label="프로젝트 분류"><button class="filter-btn active" data-category="all" aria-pressed="true">전체</button><button class="filter-btn" data-category="Web / API" aria-pressed="false">웹 &amp; API</button><button class="filter-btn" data-category="Video" aria-pressed="false">영상</button></div>
+      </div>
+      <div id="project-nav" hidden></div>
+      <div id="portfolio-grid" class="project-list" aria-live="polite"><p>프로젝트를 불러오는 중…</p></div>
+    </section>
+    <section class="section profile" aria-labelledby="profile-title">
+      <div><p class="eyebrow">ABOUT ME</p><h2 id="profile-title">데이터로 이야기를 만드는<br>김태윤입니다.</h2><p>데이터를 분석하고, 복잡한 정보를 누구나 이해할 수 있도록 시각화합니다. AI와 웹 기술을 활용한 저널리즘 콘텐츠를 제작하고 있습니다.</p></div>
+      <dl class="profile-row"><div><dt>교육</dt><dd>AI 기반 데이터 저널리스트 양성 과정</dd></div><div><dt>관심 분야</dt><dd>데이터 분석 · 웹 시각화 · AI 뉴스 영상</dd></div><div><dt>개발 환경</dt><dd>VS Code · Google Colab · HTML/CSS</dd></div></dl>
+    </section>
+    <section id="contact" class="section contact"><div class="ornament" aria-hidden="true"><span></span>✦<span></span></div><p class="eyebrow">CONTACT</p><h2>Let's Connect</h2><p>프로젝트와 개발 기록은 GitHub에서 확인할 수 있습니다.</p><a class="btn btn-primary" href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">GitHub 프로필 ↗</a></section>
+    <footer>© 2026 김태윤 · AI Data Journalism Portfolio</footer>
   </main>
-
-  <!-- 상세 정보 및 영상 재생용 모달 -->
-  <div id="project-modal" class="modal">
-    <div class="modal-content">
-      <span class="close-btn">&times;</span>
-      <div id="modal-body"></div>
-    </div>
-  </div>
-
-  <footer>
-    <p>&copy; 2026 AI Data Journalism Portfolio. All rights reserved.</p>
-  </footer>
-
-  <script src="js/main.js"></script>
+  <dialog id="project-modal" aria-label="프로젝트 영상"><div class="modal-content"><button class="close-btn" aria-label="영상 닫기">×</button><div id="modal-body"></div></div></dialog>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
