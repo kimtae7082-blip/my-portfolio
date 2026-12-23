@@ -2,18 +2,18 @@
 
 > 데이터 속에서 이야기를 발견하고, AI와 시각화로 세상에 전달합니다.
 
-![판타지 콘셉트 포트폴리오 배경](public/images/hero-fantasy.png)
+![날씨와 가족 여행 콘셉트 포트폴리오 배경](public/images/hero-weather-travel.png)
 
 ## 1. 포트폴리오 소개
 
-**김태윤(Kim Taeyun)**의 AI 데이터 저널리즘 개인 포트폴리오입니다.  
+**김태윤(Kim Taeyun)**의 AI 데이터 저널리즘 개인 포트폴리오입니다.
 AI 기반 데이터 저널리스트 양성 과정에서 학습하고 제작한 데이터 수집·분석, 웹 개발, 데이터 시각화, AI 영상 콘텐츠 작업을 한곳에서 소개하기 위해 만들었습니다.
 
 복잡한 데이터를 누구나 이해할 수 있는 정보로 전달하는 것을 목표로 하며, 실제 웹 서비스와 영상 작업물을 연결해 제작 과정과 활용 기술을 보여 줍니다.
 
 ## 2. 웹사이트 디자인 및 기능
 
-판타지 세계관을 참고한 아이보리·골드·올리브 색상, 클래식 서체와 AI 생성 일러스트를 활용했습니다.
+날씨와 가족 여행을 주제로 아이보리·올리브 계열 색상, 클래식 서체와 AI 생성 풍경 일러스트를 활용했습니다.
 
 | 메뉴 | 설명 |
 | --- | --- |
@@ -33,12 +33,12 @@ AI 기반 데이터 저널리스트 양성 과정에서 학습하고 제작한 �
 
 | 프로젝트 | 주요 내용 | 사용 기술 | 결과물 |
 | --- | --- | --- | --- |
-| 실시간 날씨 정보 앱 | 날씨 데이터 수집 및 실시간 정보 제공 웹 서비스 | Node.js, FastAPI, MySQL, JavaScript | [웹사이트](https://project-lime-psi-25.vercel.app/) · [GitHub 코드](https://github.com/kimtae7082-blip/project/tree/main/weather-node-fastapi-mysql-app) |
-| 실시간 날씨 정보 웹앱 | OpenAPI를 연동해 날씨와 예보를 제공하는 반응형 웹 서비스 | HTML, CSS, JavaScript, OpenAPI, Fetch | 링크 등록 예정 |
+| 전국 날씨 뉴스 · Weather News | 전국 17개 시·도 기상 데이터, 특이현상, 기후·대기질 분석 및 AI 뉴스 초안 | Python, FastAPI, MySQL, OpenWeather, Open-Meteo, OpenAI | [GitHub 코드](https://github.com/kimtae7082-blip/weather-news-fastapi) |
+| 여행 한곳 · Travel Guide | 국내 지역별 현재 날씨, 관광지, 숙소, 음식점 검색 | Python, FastAPI, SQLite, OpenWeather, TourAPI, JavaScript | [GitHub 코드](https://github.com/kimtae7082-blip/travel-food-weather) |
 | AI 뉴스 / AI 저널리즘 영상 | 생성형 AI를 활용한 뉴스 및 정보 전달 영상 기획·제작 | Runway, ElevenLabs, HeyGen, Premiere Pro | [YouTube 영상](https://www.youtube.com/watch?v=X66iLcSJcc8) |
 | AI 제작 영상 콘텐츠 | AI 앵커와 영상 생성 도구를 활용한 뉴스 영상 제작 | Runway, Kling, HeyGen, Premiere Pro | 링크 등록 예정 |
 
-※ 결과물 링크는 포트폴리오에 등록된 주소입니다. 외부 서비스의 현재 접속 가능 여부는 별도로 확인이 필요합니다.
+※ 두 웹 프로젝트는 GitHub 소스 코드 링크를 제공합니다. 실제 서비스 배포 주소는 연결하지 않았으며, 외부 API와 데이터베이스의 정상 동작은 각 프로젝트의 환경 설정 및 별도 검증이 필요합니다.
 
 ## 4. 활용 기술
 
@@ -71,13 +71,16 @@ npm start
 my-portfolio/
 ├── public/
 │   ├── index.html
+│   ├── projects.json
 │   ├── css/
 │   │   └── style.css
 │   ├── js/
 │   │   └── main.js
 │   └── images/
 │       ├── hero-fantasy.png
-│       └── project-realms.png
+│       ├── project-realms.png
+│       ├── hero-weather-travel.png
+│       └── project-travel.png
 ├── server.js
 ├── package.json
 ├── package-lock.json
@@ -86,7 +89,8 @@ my-portfolio/
 
 - `server.js`: Express 서버 및 `/api/projects` 프로젝트 목록 API
 - `public/index.html`: 포트폴리오 화면 구성
-- `public/css/style.css`: 판타지 테마 및 반응형 디자인
+- `public/css/style.css`: 날씨·여행 테마 및 반응형 디자인
+- `public/projects.json`: 프로젝트 소개, 기술 및 결과물 링크
 - `public/js/main.js`: 목록 로딩, 분류 필터 및 영상 팝업
 - `public/images/`: 포트폴리오 테마용 AI 생성 이미지
 
@@ -96,9 +100,9 @@ my-portfolio/
 
 ## 제작자
 
-**김태윤 (Kim Taeyun)**  
+**김태윤 (Kim Taeyun)**
 AI 기반 데이터 저널리스트 양성 과정 · 데이터 분석 및 시각화
 
 [GitHub 프로필](https://github.com/kimtae7082-blip)
 
-> 판타지 배경과 프로젝트 카드의 일러스트는 AI로 생성한 테마 이미지이며, 실제 프로젝트 실행 화면은 아닙니다.
+> 날씨·여행 배경과 프로젝트 카드의 일러스트는 AI로 생성한 테마 이미지이며, 실제 프로젝트 실행 화면은 아닙니다.

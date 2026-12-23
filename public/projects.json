@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "title": "전국 날씨 뉴스 · Weather News",
+    "category": "Web / API",
+    "description": "전국 17개 시·도의 기상 데이터를 수집하고 기상 특이현상, 장기 기후 변화와 대기질 정보를 살펴보는 데이터 저널리즘 프로젝트입니다. AI를 활용한 날씨 뉴스 초안 생성 기능을 포함합니다.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "MySQL",
+      "OpenWeather",
+      "Open-Meteo",
+      "OpenAI"
+    ],
+    "type": "web",
+    "visualTitle": "기상 데이터와 뉴스",
+    "githubUrl": "https://github.com/kimtae7082-blip/weather-news-fastapi",
+    "demoUrl": null
+  },
+  {
+    "id": 2,
+    "title": "여행 한곳 · Travel Guide",
+    "category": "Web / API",
+    "description": "전국 17개 시·도를 대상으로 가족·개인 여행을 탐색하는 국내 여행 검색 사이트입니다. OpenWeather와 한국관광공사 TourAPI를 연동해 현재 날씨, 관광지, 숙소, 음식점 정보를 조회하도록 설계했습니다.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "OpenWeather",
+      "TourAPI",
+      "JavaScript"
+    ],
+    "type": "web",
+    "visualTitle": "가족 여행과 지역 탐색",
+    "githubUrl": "https://github.com/kimtae7082-blip/travel-food-weather",
+    "demoUrl": null
+  },
+  {
+    "id": 3,
+    "title": "AI 뉴스 / AI 저널리즘 영상 콘텐츠",
+    "category": "Video",
+    "description": "AI 툴과 생성형 콘텐츠 워크플로우(Runway, ElevenLabs, HeyGen 등)를 활용하여 기획 및 제작한 뉴스 및 정보 전달 영상 프로젝트입니다.",
+    "tags": [
+      "AI Video",
+      "YouTube",
+      "Content",
+      "Premiere Pro"
+    ],
+    "type": "video",
+    "demoUrl": "https://www.youtube.com/watch?v=X66iLcSJcc8",
+    "githubUrl": null,
+    "youtubeId": "X66iLcSJcc8"
+  },
+  {
+    "id": 4,
+    "title": "AI 제작 영상 콘텐츠",
+    "category": "Video",
+    "description": "Runway, Kling 및 HeyGen AI 앵커를 활용하여 제작한 뉴스 영상 프로젝트입니다.",
+    "tags": [
+      "Runway",
+      "HeyGen",
+      "Premiere Pro",
+      "AI Video"
+    ],
+    "link": "#",
+    "type": "video"
+  }
+]

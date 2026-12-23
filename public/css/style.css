@@ -15,3 +15,47 @@ dialog{border:1px solid #cab697;border-radius:16px;max-width:720px;width:calc(10
 .project.realm-4 .project-visual{background-position:left center;filter:saturate(.75)}
 h2,h3,.role,.intro,.card-desc,.profile p,.profile-row dd{word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:700px){.profile{grid-template-columns:1fr;gap:15px}.project-list{grid-template-columns:1fr}.project-visual{height:clamp(190px,42vw,260px)}}
+/* Weather & Travel editorial theme */
+:root{--paper:#f7f3e8;--ink:#292e29;--muted:#6b7162;--gold:#927c4d;--olive:#6a7150;--line:#d9d1bd}
+.site-header{background:rgba(247,243,232,.95)}.brand-symbol{font-size:32px;color:#a18d56}.nav-link.active,.nav-link:hover{background:#e9e2d1}
+.hero{min-height:clamp(535px,49vw,730px);background:var(--paper)}
+.hero-art{background-image:url("../images/hero-weather-travel.png");background-position:center 57%}
+.hero:after{background:linear-gradient(90deg,rgba(247,243,232,.72) 0%,rgba(247,243,232,.48) 25%,rgba(247,243,232,.05) 51%,transparent 65%),linear-gradient(0deg,rgba(247,243,232,.24) 0%,transparent 16%)}
+.hero-inner{padding-top:72px;padding-bottom:100px}.hero-copy{max-width:610px}h1{font-size:clamp(68px,7.5vw,108px);line-height:.96;color:var(--ink);letter-spacing:-3px;margin-bottom:16px}.role{color:#495440}.hero-name{margin-top:15px}.intro{color:#3d453b}.btn-secondary{background:rgba(247,243,232,.8)}
+.skills{margin-top:0;padding-top:40px}.weather-motif{font:400 26px/1.1 var(--serif);letter-spacing:5px;color:#9b8759}.section-heading h2{color:#303b30}.skill-icon{background:rgba(255,255,255,.22)}.skill:nth-child(2) .skill-icon{color:#6e9096;border-color:#a6b6ae}.skill:nth-child(3) .skill-icon{color:#b78d4e;border-color:#c8ad75}.skill:nth-child(4) .skill-icon{color:#8397ad;border-color:#a7b6c4}
+.project{background:#faf7ee;border-color:#e0d8c3}.project-visual{background-image:url("../images/project-travel.png");background-color:#dedfcf}.project-visual:after{background:linear-gradient(0deg,rgba(247,243,232,.9),transparent 38%)}.tag{background:#eae7d9;color:#546047}.contact{background:linear-gradient(180deg,#ebe9d9,#f7f3e8)}
+@media(max-width:800px){.hero{min-height:610px}.hero-art{background-position:57% 100%}.hero:after{background:linear-gradient(90deg,rgba(247,243,232,.82),rgba(247,243,232,.45) 42%,transparent 83%),linear-gradient(0deg,rgba(247,243,232,.35),transparent 28%)}}
+@media(max-width:520px){.hero{min-height:680px}.hero-inner{padding:43px 22px 280px}.hero-art{background-size:auto 57%;background-position:63% 100%}.hero:after{background:linear-gradient(180deg,var(--paper) 0%,var(--paper) 42%,rgba(247,243,232,.08) 67%,transparent 91%,var(--paper) 100%)}h1{font-size:72px}.skills{padding-top:25px}}
+/* Preserve the natural artwork proportions and align all visual elements. */
+.brand-symbol{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;line-height:1;font-size:30px}
+.hero-art{background-size:cover;background-position:center center}
+.hero-inner{padding-left:7%;padding-right:7%}
+.ornament{gap:15px;align-items:center;min-height:32px}
+.ornament>span{display:block;flex:0 1 100px;min-width:30px;height:1px}
+.weather-motif{display:grid;grid-template-columns:repeat(3,30px);align-items:center;justify-items:center;gap:1px;letter-spacing:0;line-height:1;font-weight:400}
+.weather-motif i{display:grid;place-items:center;width:30px;height:30px;font:normal 27px/1 "Segoe UI Symbol",Georgia,serif;text-align:center}
+.skills-grid{grid-auto-rows:1fr;align-items:stretch}
+.skill{display:grid;grid-template-rows:76px minmax(32px,auto) auto;justify-items:center;align-content:start;align-items:start;gap:9px;padding:0 12px}
+.skill-icon{width:76px;height:76px;border-radius:50%;margin:0;display:grid;place-items:center;color:#927c4d;box-sizing:border-box}
+.skill h3{font-size:clamp(18px,2vw,23px);line-height:1.3;margin:0;text-align:center}
+.skill p{margin:0;max-width:100%;text-align:center}
+.symbol-bars{display:flex;align-items:flex-end;justify-content:center;width:38px;height:31px;gap:5px}
+.symbol-bars b{width:6px;background:currentColor}
+.symbol-code{position:relative;display:block;width:38px;height:32px}
+.symbol-code b{position:absolute;display:block}
+.symbol-code b:first-child,.symbol-code b:last-child{width:11px;height:11px;border:2px solid currentColor;border-top:0;border-right:0;top:10px;left:1px;transform:rotate(45deg)}
+.symbol-code b:last-child{left:auto;right:1px;transform:rotate(225deg)}
+.symbol-code b:nth-child(2){height:30px;width:2px;left:18px;top:1px;background:currentColor;transform:rotate(19deg)}
+.symbol-chart{width:36px;height:29px;border-color:currentColor;border-width:1.5px}
+.symbol-chart:after{background:currentColor;inset:3px 2px 2px 2px}
+.symbol-play{width:34px;height:28px;border:1.5px solid currentColor;border-radius:5px}
+.symbol-play:after{left:50%;top:50%;transform:translate(-40%,-50%);border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.project-list{align-items:stretch}
+.project{height:100%;min-width:0}
+.project-visual{width:100%;height:auto;aspect-ratio:16/10;flex:0 0 auto;background-size:300% auto;filter:none}
+.project.realm-4 .project-visual{filter:none}
+.project-visual .visual-top{display:flex;align-items:center;gap:6px}
+.project-visual .visual-top span:last-child{margin:0}
+@media(max-width:800px){.hero-art{background-position:58% center}.skill{grid-template-rows:66px minmax(27px,auto) auto}.skill-icon{width:66px;height:66px}.skill h3{font-size:20px}}
+@media(max-width:520px){.brand-symbol{width:28px;height:28px;flex-basis:28px;font-size:24px}.hero-art{background-size:auto 57%;background-position:63% 100%}.hero-inner{padding-left:22px;padding-right:22px}.skill h3{font-size:18px}.weather-motif{grid-template-columns:repeat(3,26px)}.weather-motif i{width:26px;height:26px;font-size:24px}.project-visual{height:auto;aspect-ratio:16/10}}
+.project-visual{background-size:306% auto}

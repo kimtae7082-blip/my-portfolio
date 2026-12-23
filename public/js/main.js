@@ -25,8 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (isVideo && project.youtubeId) buttons += '<button class="btn btn-primary open-modal">영상 보기 ▷</button>';
       else if (demo) buttons += '<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="' + demo + '">웹 앱 방문 ↗</a>';
       if (github) buttons += '<a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="' + github + '">GitHub ↗</a>';
-      if (!buttons) buttons = '<span class="unavailable">아직 등록된 결과물 링크가 없습니다.</span>';
-      article.innerHTML = '<div><p class="project-meta">' + esc(project.category) + '</p><h3 class="card-title">' + esc(project.title) + '</h3><p class="card-desc">' + esc(project.description) + '</p><div class="tags">' + (project.tags || []).map(tag => '<span class="tag">' + esc(tag) + '</span>').join('') + '</div><div class="btn-group">' + buttons + '</div></div><div class="project-visual ' + (isVideo ? 'video' : '') + '"><div class="visual-top"><span>' + (isVideo ? 'VIDEO CONTENT' : 'WEB APPLICATION') + '</span><span>' + (isVideo ? '▷' : '↗') + '</span></div><div class="visual-center">' + (isVideo ? 'AI 영상<br>콘텐츠' : '실시간 날씨<br>데이터') + '</div><div class="visual-label">' + esc((project.tags || []).slice(0,3).join(' · ')) + '</div></div>';
+      if (!buttons) buttons = '<span class="unavailable">' + esc(project.status || '아직 등록된 결과물 링크가 없습니다.') + '</span>';
+      article.innerHTML = '<div><p class="project-meta">' + esc(project.category) + '</p><h3 class="card-title">' + esc(project.title) + '</h3><p class="card-desc">' + esc(project.description) + '</p><div class="tags">' + (project.tags || []).map(tag => '<span class="tag">' + esc(tag) + '</span>').join('') + '</div><div class="btn-group">' + buttons + '</div></div><div class="project-visual ' + (isVideo ? 'video' : '') + '"><div class="visual-top"><span>' + (isVideo ? 'VIDEO CONTENT' : 'WEB APPLICATION') + '</span><span>' + (isVideo ? '▷' : '↗') + '</span></div><div class="visual-center">' + (isVideo ? 'AI 영상<br>콘텐츠' : esc(project.visualTitle || '웹 프로젝트')) + '</div><div class="visual-label">' + esc((project.tags || []).slice(0,3).join(' · ')) + '</div></div>';
       article.querySelector('.open-modal')?.addEventListener('click', () => openModal(project));
       grid.appendChild(article);
     });
@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   async function load() {
     try {
-      const response = await fetch('/api/projects');
+      const response = await fetch('/projects.json', { cache: 'no-store' });
       if (!response.ok) throw new Error('API call failed');
       projects = await response.json();
       projectNav.innerHTML = projects.map((project,index) => '<a href="#' + sectionId(index) + '">' + esc(project.title) + '</a>').join('');
@@ -61,4 +61,3 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   load();
 });
-
