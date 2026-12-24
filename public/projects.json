@@ -14,7 +14,7 @@
     ],
     "type": "web",
     "visualTitle": "기상 데이터와 뉴스",
-    "githubUrl": "https://github.com/kimtae7082-blip/weather-news-fastapi",
+    "githubUrl": "https://weather-news-fastapi.vercel.app/",
     "demoUrl": null
   },
   {
