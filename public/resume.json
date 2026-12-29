@@ -85,11 +85,11 @@
       "AI를 활용한 뉴스와 정보 콘텐츠 제작"
     ],
     "dataTools": [
-      "데이터: Python · MySQL · OpenAPI",
-      "개발: Node.js · FastAPI · JavaScript · HTML/CSS",
-      "시각화: Power BI · Plotly",
-      "AI 콘텐츠: Runway · HeyGen",
-      "개발 환경: VS Code · Google Colab"
+      "데이터: Python · Pandas · MySQL · SQLite · OpenAPI",
+      "개발: Node.js · Express · FastAPI · JavaScript · React · HTML/CSS · Streamlit · OpenAI API",
+      "시각화: Power BI · Plotly · Chart.js",
+      "AI 콘텐츠: Runway · HeyGen · Kling · ElevenLabs",
+      "개발 환경 · 배포: VS Code · Google Colab · GitHub · Vercel"
     ],
     "work": [
       "영상 흐름과 리듬을 고려한 컷 편집",
