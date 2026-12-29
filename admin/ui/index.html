@@ -17,11 +17,12 @@
   </header>
   <main>
     <div class="tools">
-      <div class="tabs" role="group" aria-label="목록 고르기"><button data-kind="works" aria-pressed="true">영상 · 디자인 작품</button><button data-kind="projects" aria-pressed="false">대표 프로젝트</button></div>
+      <div class="tabs" role="group" aria-label="목록 고르기"><button data-kind="works" aria-pressed="true">영상 · 디자인 작품</button><button data-kind="projects" aria-pressed="false">대표 프로젝트</button><button data-kind="resume" aria-pressed="false">내 이력</button></div>
       <button id="add" class="main big">+ 새로 추가</button>
     </div>
     <p id="hint" class="hint"></p>
     <div id="list" class="list"></div>
+    <form id="resume-form" hidden novalidate></form>
   </main>
 
   <dialog id="editor" aria-labelledby="editor-title">

@@ -10,7 +10,8 @@ const ROOT = process.env.ADMIN_ROOT || path.join(__dirname, '..');
 const PUBLIC = path.join(ROOT, 'public');
 const TRASH = path.join(ROOT, 'admin', 'trash');
 const FILES = { works: path.join(PUBLIC, 'works.json'), projects: path.join(PUBLIC, 'projects.json') };
-const TRACKED = ['public/works.json', 'public/projects.json', 'public/media'];
+const RESUME = path.join(PUBLIC, 'resume.json');
+const TRACKED = ['public/resume.json', 'public/works.json', 'public/projects.json', 'public/media'];
 const MAX_FILE = 95 * 1024 * 1024; // GitHub는 100MB가 넘는 파일을 받지 않습니다.
 const EXTENSIONS = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
 
@@ -27,11 +28,11 @@ app.use((req, res, next) => {
 });
 
 const read = kind => JSON.parse(fs.readFileSync(FILES[kind], 'utf8').replace(/^\uFEFF/, ''));
-function write(kind, list) {
-  const temp = FILES[kind] + '.tmp';
-  fs.writeFileSync(temp, JSON.stringify(list, null, 2) + '\n');
-  fs.renameSync(temp, FILES[kind]);
+function writeFile(file, content) {
+  fs.writeFileSync(file + '.tmp', JSON.stringify(content, null, 2) + '\n');
+  fs.renameSync(file + '.tmp', file);
 }
+const write = (kind, list) => writeFile(FILES[kind], list);
 const text = (value, max) => String(value ?? '').trim().slice(0, max);
 const tagList = value => (Array.isArray(value) ? value : []).map(tag => text(tag, 30)).filter(Boolean).slice(0, 10);
 const media = value => (/^\/media\/(video|design)\/[\w.-]+$/.test(value || '') ? value : '');
@@ -99,7 +100,18 @@ const api = express.Router();
 api.use(express.json({ limit: '1mb' }));
 api.param('kind', (req, res, next, kind) => (Object.hasOwn(FILES, kind) ? next() : next(fail('없는 목록이에요.', 404))));
 
-api.get('/data', wrap(async (req, res) => res.json({ works: read('works'), projects: read('projects') })));
+api.get('/data', wrap(async (req, res) => res.json({ works: read('works'), projects: read('projects'), resume: JSON.parse(fs.readFileSync(RESUME, 'utf8').replace(/^\uFEFF/, '')) })));
+
+api.post('/resume', wrap(async (req, res) => {
+  const rows = value => (Array.isArray(value) ? value : []).slice(0, 30).map(row => ({ name: text(row?.name, 100), place: text(row?.place, 100), period: text(row?.period, 40), detail: text(row?.detail, 600) }));
+  const email = text(req.body.email, 120);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw fail('이메일 주소를 다시 확인해 주세요.');
+  writeFile(RESUME, {
+    job: text(req.body.job, 100), strengths: (Array.isArray(req.body.strengths) ? req.body.strengths : []).slice(0, 3).map(value => text(value, 120)),
+    career: rows(req.body.career), school: rows(req.body.school), training: rows(req.body.training), certificates: rows(req.body.certificates), email
+  });
+  res.json({ ok: true });
+}));
 
 api.put('/file/:folder', wrap(async (req, res) => {
   const { folder } = req.params, extension = EXTENSIONS[req.headers['content-type']];

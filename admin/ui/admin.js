@@ -29,6 +29,8 @@ async function showStatus() {
   $('#status').textContent = unavailable ? 'Git을 쓸 수 없는 폴더예요' : waiting ? '● 아직 올리지 않은 변경이 있어요' : '✓ 모두 올라가 있어요';
 }
 function draw() {
+  const resume = kind === 'resume'; $('#list').hidden = $('#add').hidden = resume; $('#resume-form').hidden = !resume;
+  if (resume) { document.querySelectorAll('.tabs button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.kind === kind))); $('#hint').textContent = '비워 둔 칸은 포트폴리오에도 빈칸으로 보여요. 누구나 볼 수 있으니 전화번호와 집 주소는 적지 마세요.'; drawResume(); return; }
   const list = data[kind];
   document.querySelectorAll('.tabs button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.kind === kind)));
   $('#hint').textContent = `모두 ${list.length}개 · 그림을 끌어서 순서를 바꿀 수 있어요. 바꾼 뒤에는 오른쪽 위 "GitHub에 올리기"를 눌러 주세요.`;
@@ -55,6 +57,29 @@ function remove(item) {
   box.onclose = () => { if (box.returnValue === 'yes') run(() => post(`/${kind}/delete`, { id: item.id }), '지웠어요.'); };
 }
 $('#ask').querySelectorAll('button').forEach(button => button.addEventListener('click', () => $('#ask').close(button.value)));
+
+/* ---------- 내 이력 ---------- */
+const GROUPS = { career: ['경력', '회사 · 직책', '부서나 근무 형태', '한 일과 결과'], school: ['학력', '학교', '전공', '추가 설명'], training: ['교육', '교육 과정', '기관', '배운 내용'], certificates: ['자격증', '자격증 이름', '발급 기관', '추가 설명'] };
+const input = (label, value, props = {}) => make('label', { className: 'field' }, label, make(props.rows ? 'textarea' : 'input', { value: value || '', ...props }));
+function resumeRow(key, item = {}) {
+  const [, name, place, detail] = GROUPS[key], row = make('div', { className: 'resume-row' });
+  row.append(make('div', { className: 'pair' }, input(name, item.name, { name: 'name' }), input('기간', item.period, { name: 'period', placeholder: key === 'certificates' ? '예: 2025.06' : '예: 2024.03 - 2025.02' })), input(place, item.place, { name: 'place' }), input(detail, item.detail, { name: 'detail', rows: 2 }), make('button', { type: 'button', className: 'soft', textContent: '이 칸 지우기', onclick: () => row.remove() }));
+  return row;
+}
+function drawResume() {
+  const resume = data.resume;
+  $('#resume-form').replaceChildren(
+    make('fieldset', {}, make('legend', { textContent: '기본' }), input('희망 직무', resume.job, { name: 'job' }), input('공개할 이메일', resume.email, { name: 'email', type: 'email' })),
+    make('fieldset', { id: 'r-strengths' }, make('legend', { textContent: '나의 강점' }), ...[0, 1, 2].map(index => input(String(index + 1), resume.strengths[index], { name: 'strength', maxLength: 120 }))),
+    ...Object.keys(GROUPS).map(key => { const rows = make('div', { id: 'r-' + key }, ...resume[key].map(item => resumeRow(key, item))); return make('fieldset', {}, make('legend', { textContent: GROUPS[key][0] }), rows, make('button', { type: 'button', className: 'soft', textContent: '+ ' + GROUPS[key][0] + ' 칸 추가', onclick: () => rows.append(resumeRow(key)) })); }),
+    make('div', { className: 'actions' }, make('button', { className: 'main big', textContent: '저장' })));
+}
+$('#resume-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const box = $('#resume-form'), body = { job: box.querySelector('[name=job]').value, email: box.querySelector('[name=email]').value, strengths: [...box.querySelectorAll('[name=strength]')].map(node => node.value) };
+  for (const key of Object.keys(GROUPS)) body[key] = [...box.querySelectorAll(`#r-${key} .resume-row`)].map(row => Object.fromEntries([...row.querySelectorAll('[name]')].map(node => [node.name, node.value])));
+  run(() => post('/resume', body), '저장했어요. 다 바꿨으면 "GitHub에 올리기"를 눌러 주세요.');
+});
 
 /* ---------- 추가 · 수정 창 ---------- */
 function edit(item) {
