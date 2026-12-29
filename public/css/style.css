@@ -1,5 +1,5 @@
 /* 색과 글꼴 */
-:root{--paper:#fbf9f3;--side:#f3eee0;--card:#f7f3e8;--ink:#292e29;--text:#4b5147;--muted:#6b7162;--gold:#7d6838;--olive:#5d6545;--line:#e0d9c7;--serif:Georgia,"Times New Roman","Batang",serif;--sans:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;--side-width:220px;--content:1116px}
+:root{--paper:#fbf9f3;--side:#f3eee0;--card:#f7f3e8;--ink:#292e29;--text:#4b5147;--muted:#6b7162;--gold:#7d6838;--olive:#5d6545;--line:#e0d9c7;--sans:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;--side-width:220px;--content:1116px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -41,8 +41,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .intro-text .about-text{color:#2b302a;font-weight:500}.intro-text .role{color:#465026}.intro-text .main-label{color:#5f4d22}.intro-text .tag{background:#efebda;text-shadow:none}
 .intro-card{max-width:900px;margin-left:max(0px,calc((100% - var(--content))/2));padding:20px 0 22px}
 .intro-text{min-width:0}
+/* 맨 위 작품 화면 두 장: 마우스를 올리면 떠오르며 앞으로 나옵니다 */
+.shots{position:relative;aspect-ratio:430/330}
+.shot{position:absolute;width:81%}.shot:first-child{right:0;top:0}.shot:last-child{left:0;bottom:0}
+.shot img{width:100%;height:auto;border:5px solid #fff;border-radius:10px;box-shadow:0 12px 28px rgba(40,40,30,.3);transition:transform .35s ease,box-shadow .35s ease}
+@media(hover:hover){.shot:hover{z-index:2}.shot:hover img{transform:translateY(-10px) scale(1.05) rotate(-1deg);box-shadow:0 24px 44px rgba(40,40,30,.42)}}
+@media(min-width:760px){.intro-card{max-width:none}.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,38%);gap:44px}}
+@media(max-width:759px){.intro{display:block}.shots{max-width:430px;margin-top:26px}}
 .name-ko{font-size:22px;line-height:1.4}
-h1{font:400 clamp(44px,5.4vw,64px)/1.1 var(--serif);letter-spacing:-1.5px}
+h1{font:800 clamp(44px,5.4vw,64px)/1.1 var(--sans);letter-spacing:-2px}
 .role{margin-top:12px;font-size:17px;font-weight:700;color:var(--olive)}
 .lead{margin-top:16px;font-size:17px;font-weight:700}
 .about-text{max-width:720px;margin:4px 0 16px;color:var(--text)}
@@ -88,7 +95,7 @@ dialog{width:calc(100% - 32px);max-width:760px;max-height:92vh;overflow:auto;pad
 
 /* 연락처 */
 .contact{border-top:1px solid var(--line)}
-.contact-title{margin:10px 0 22px;font:400 clamp(34px,4vw,46px)/1.2 var(--serif)}
+.contact-title{margin:10px 0 22px;font:800 clamp(34px,4vw,46px)/1.2 var(--sans)}
 .contact-rows{max-width:620px}.contact-rows div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}.contact-rows dt{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--gold);line-height:27px}.contact-rows a{font-weight:600}.contact-rows a:hover{text-decoration:underline;text-underline-offset:4px}
 footer{padding:22px 5%;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 
@@ -101,7 +108,7 @@ footer{padding:22px 5%;border-top:1px solid var(--line);font-size:13px;color:var
   .main-nav{flex-direction:column;gap:4px}.nav-link{padding:10px 14px}
   .sub-nav{display:grid;margin:0 0 6px 20px;border-left:1px solid #d5ccb4}.sub-nav a{padding:6px 14px;font-size:14.5px;color:var(--text)}.sub-nav a:hover,.sub-nav a.active{color:var(--olive);font-weight:700}
   .side-foot{display:grid;gap:4px;margin-top:auto;padding:24px 10px 0;font-size:12.5px;line-height:1.5;color:var(--text)}.side-foot a:hover{text-decoration:underline}.side-foot small{font-size:12px;color:var(--muted)}
-  .section{padding:60px 60px}.about{padding-top:0}.about>.intro-band{margin:0 -60px;min-height:calc((100vw - var(--side-width))*.46);padding:18px 60px 70px;background-position:center 10%}.intro-card{max-width:760px}
+  .section{padding:60px 60px}.about{padding-top:0}.about>.intro-band{margin:0 -60px;min-height:calc((100vw - var(--side-width))*.46);padding:18px 60px 70px;background-position:center 10%}.intro-card{max-width:none;margin:0 auto;width:100%}
   footer{display:none}
 }
 @media(min-width:601px) and (max-width:1099px){.about>.intro-band{padding-bottom:290px;background-position:12% bottom}}
@@ -127,3 +134,4 @@ main .section.contact{max-width:none;padding:56px max(5%,calc((100% - var(--cont
 .contact-rows div{border-color:rgba(251,249,243,.24)}
 .contact a:focus-visible{outline-color:#e3d3a0}
 @media(min-width:1100px){main .section.contact{padding-left:max(60px,calc((100% - var(--content))/2));padding-right:max(60px,calc((100% - var(--content))/2))}}
+@media(prefers-reduced-motion:reduce){.shot:hover img{transform:none}}
