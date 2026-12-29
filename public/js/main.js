@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectNav = document.getElementById('project-nav');
   const modal = document.getElementById('project-modal');
   const modalBody = document.getElementById('modal-body');
-  const filters = [...document.querySelectorAll('.filter-btn')];
+  const filters = [...document.querySelectorAll('#projects .filter-btn')];
   let projects = [];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const safeUrl = value => { try { const url = new URL(value); return ['https:','http:'].includes(url.protocol) ? esc(url.href) : ''; } catch { return ''; } };

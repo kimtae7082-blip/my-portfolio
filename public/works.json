@@ -1,0 +1,205 @@
+[
+  {
+    "id": "vlog-opening",
+    "type": "video",
+    "title": "브이로그 오프닝 모션",
+    "label": "VIDEO EDITING",
+    "description": "일상 브이로그 오프닝 제작",
+    "tools": "Premiere Pro · After Effects",
+    "tags": [
+      "Editing",
+      "Title",
+      "Premiere Pro"
+    ],
+    "thumb": "/media/video/vlog-opening.jpg",
+    "video": "/media/video/vlog-opening.mp4"
+  },
+  {
+    "id": "beer-motion",
+    "type": "video",
+    "title": "맥주 모션",
+    "label": "MOTION GRAPHICS",
+    "description": "자동차 광고에 나오는 모션을 모티브로 맥주를 소재로 제작한 모션 영상",
+    "tools": "After Effects",
+    "tags": [
+      "Motion",
+      "Typography",
+      "After Effects"
+    ],
+    "thumb": "/media/video/beer-motion.jpg",
+    "video": "/media/video/beer-motion.mp4"
+  },
+  {
+    "id": "3d-graphic",
+    "type": "video",
+    "title": "3D 그래픽",
+    "label": "3D · CGI",
+    "description": "3D 카메라를 사용해서 만든 모션",
+    "tools": "After Effects",
+    "tags": [
+      "3D·CG",
+      "VFX",
+      "Compositing"
+    ],
+    "thumb": "/media/video/3d-graphic.jpg",
+    "video": "/media/video/3d-graphic.mp4"
+  },
+  {
+    "id": "promo",
+    "type": "video",
+    "title": "홍보영상(가상)",
+    "label": "MOTION GRAPHICS",
+    "description": "제품 홍보영상 광고 제작",
+    "tools": "After Effects",
+    "tags": [
+      "Motion",
+      "Typography",
+      "After Effects"
+    ],
+    "thumb": "/media/video/promo.jpg",
+    "video": "",
+    "link": "https://rlaxodbs0827.dothome.co.kr/#video"
+  },
+  {
+    "id": "marvel-goods",
+    "type": "video",
+    "title": "마블 굿즈 모음",
+    "label": "MOTION GRAPHICS",
+    "description": "마블 굿즈들을 소개하는 모션 영상",
+    "tools": "After Effects",
+    "tags": [
+      "Motion",
+      "Typography",
+      "After Effects"
+    ],
+    "thumb": "/media/video/marvel-goods.jpg",
+    "video": "/media/video/marvel-goods.mp4"
+  },
+  {
+    "id": "outdoor-cg",
+    "type": "video",
+    "title": "옥외 광고 CG 작업",
+    "label": "3D · CGI",
+    "description": "우지 커피로 제작한 옥외 광고 CG 작업",
+    "tools": "After Effects",
+    "tags": [
+      "3D·CG",
+      "VFX",
+      "Compositing"
+    ],
+    "thumb": "/media/video/outdoor-cg.jpg",
+    "video": "/media/video/outdoor-cg.mp4"
+  },
+  {
+    "id": "nike-shoes",
+    "type": "design",
+    "title": "나이키 운동화 포스터",
+    "label": "DESIGN",
+    "description": "나이키 운동화로 제작한 포스터",
+    "tools": "",
+    "tags": [
+      "Poster",
+      "Visual"
+    ],
+    "thumb": "/media/design/nike-shoes-thumb.jpg",
+    "image": "/media/design/nike-shoes.jpg"
+  },
+  {
+    "id": "sandwich",
+    "type": "design",
+    "title": "샌드위치 포스터",
+    "label": "DESIGN",
+    "description": "샌드위치로 제작한 광고 포스터",
+    "tools": "",
+    "tags": [
+      "Poster",
+      "Advertising"
+    ],
+    "thumb": "/media/design/sandwich-thumb.jpg",
+    "image": "/media/design/sandwich.jpg"
+  },
+  {
+    "id": "food-menu",
+    "type": "design",
+    "title": "음식 포스터",
+    "label": "DESIGN",
+    "description": "음식 메뉴 홍보용 포스터",
+    "tools": "",
+    "tags": [
+      "Poster",
+      "Food"
+    ],
+    "thumb": "/media/design/food-menu-thumb.jpg",
+    "image": "/media/design/food-menu.jpg"
+  },
+  {
+    "id": "seoul-delivery",
+    "type": "design",
+    "title": "서울배달 땡겨요 광고 포스터",
+    "label": "DESIGN",
+    "description": "서울배달 땡겨요를 서울 해치와 합쳐서 만든 포스터",
+    "tools": "",
+    "tags": [
+      "Poster",
+      "Advertising"
+    ],
+    "thumb": "/media/design/seoul-delivery-thumb.jpg",
+    "image": "/media/design/seoul-delivery.jpg"
+  },
+  {
+    "id": "partial-mono",
+    "type": "design",
+    "title": "부분 흑백 포스터",
+    "label": "DESIGN",
+    "description": "고양이 사진을 격자로 나누고 일부만 흑백으로 표현한 포스터",
+    "tools": "",
+    "tags": [
+      "Poster",
+      "Layout"
+    ],
+    "thumb": "/media/design/partial-mono-thumb.jpg",
+    "image": "/media/design/partial-mono.jpg"
+  },
+  {
+    "id": "character",
+    "type": "design",
+    "title": "캐릭터 디자인 · 달렌",
+    "label": "DESIGN",
+    "description": "해달 캐릭터 달렌의 소개, 색상, 응용 동작과 굿즈 목업을 정리한 캐릭터 디자인",
+    "tools": "",
+    "tags": [
+      "Character",
+      "Mockup"
+    ],
+    "thumb": "/media/design/character-thumb.jpg",
+    "image": "/media/design/character.jpg"
+  },
+  {
+    "id": "pureleaf",
+    "type": "design",
+    "title": "퓨어리프 코스메틱스 크리에이티브 전략 수립",
+    "label": "DESIGN",
+    "description": "자연주의 화장품 브랜드 퓨어리프의 콘셉트와 비주얼을 정리한 작업",
+    "tools": "",
+    "tags": [
+      "Branding",
+      "Visual Planning"
+    ],
+    "thumb": "/media/design/pureleaf-thumb.jpg",
+    "image": "/media/design/pureleaf.jpg"
+  },
+  {
+    "id": "product-detail",
+    "type": "design",
+    "title": "가상 제품 상세페이지",
+    "label": "DESIGN",
+    "description": "가상의 수면 제품 LUNARA SLEEP+ 상세페이지",
+    "tools": "",
+    "tags": [
+      "Detail Page",
+      "Layout"
+    ],
+    "thumb": "/media/design/product-detail-thumb.jpg",
+    "image": "/media/design/product-detail.jpg"
+  }
+]

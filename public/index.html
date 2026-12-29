@@ -16,6 +16,7 @@
         <a class="nav-link active" href="#about" aria-current="location">Home</a>
         <a class="nav-link" href="#skills">Skills</a>
         <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#works">Works</a>
         <a class="nav-link" href="#contact">Contact</a>
       </nav>
       <a class="header-cta" href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -54,14 +55,22 @@
       <div id="project-nav" hidden></div>
       <div id="portfolio-grid" class="project-list" aria-live="polite"><p>프로젝트를 불러오는 중…</p></div>
     </section>
+    <section id="works" class="section works" aria-labelledby="works-title">
+      <div class="section-top"><div><p class="eyebrow">VIDEO &amp; DESIGN</p><h2 id="works-title">Motion &amp; Design Works</h2></div>
+        <div class="filter-section" aria-label="작업 분류"><button class="filter-btn work-filter active" data-type="all" aria-pressed="true">전체</button><button class="filter-btn work-filter" data-type="video" aria-pressed="false">영상</button><button class="filter-btn work-filter" data-type="design" aria-pressed="false">디자인</button></div>
+      </div>
+      <div id="works-grid" class="works-grid"></div>
+    </section>
     <section class="section profile" aria-labelledby="profile-title">
       <div><p class="eyebrow">ABOUT ME</p><h2 id="profile-title">데이터로 이야기를 만드는<br>김태윤입니다.</h2><p>데이터를 분석하고, 복잡한 정보를 누구나 이해할 수 있도록 시각화합니다. AI와 웹 기술을 활용한 저널리즘 콘텐츠를 제작하고 있습니다.</p></div>
-      <dl class="profile-row"><div><dt>교육</dt><dd>AI 기반 데이터 저널리스트 양성 과정</dd></div><div><dt>관심 분야</dt><dd>데이터 분석 · 웹 시각화 · AI 뉴스 영상</dd></div><div><dt>개발 환경</dt><dd>VS Code · Google Colab · HTML/CSS</dd></div></dl>
+      <dl class="profile-row"><div><dt>교육</dt><dd>AI 기반 데이터 저널리스트 양성 과정</dd></div><div><dt>관심 분야</dt><dd>데이터 분석 · 웹 시각화 · AI 뉴스 영상</dd></div><div><dt>개발 환경</dt><dd>VS Code · Google Colab · HTML/CSS</dd></div><div><dt>영상 · 디자인 도구</dt><dd>Photoshop · Illustrator · Premiere Pro · After Effects</dd></div><div><dt>자격증</dt><dd>GTQ 1급 · GTQ 2급 (한국생산성본부)<br>컴퓨터그래픽스운용기능사 (한국산업인력공단)</dd></div></dl>
     </section>
     <section id="contact" class="section contact"><div class="ornament" aria-hidden="true"><span></span><b class="weather-motif"><i>☁</i><i>☀</i><i>☾</i></b><span></span></div><p class="eyebrow">CONTACT</p><h2>Let's Connect</h2><p>프로젝트와 개발 기록은 GitHub에서 확인할 수 있습니다.</p><a class="btn btn-primary" href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">GitHub 프로필 ↗</a></section>
     <footer>© 2026 김태윤 · AI Data Journalism Portfolio</footer>
   </main>
   <dialog id="project-modal" aria-label="프로젝트 영상"><div class="modal-content"><button class="close-btn" aria-label="영상 닫기">×</button><div id="modal-body"></div></div></dialog>
+  <dialog id="work-modal" class="work-modal" aria-labelledby="work-name"><div class="modal-content"><button class="close-btn" aria-label="작업 창 닫기">×</button><div id="work-body"></div></div></dialog>
   <script src="js/main.js" defer></script>
+  <script src="js/works.js" defer></script>
 </body>
 </html>
