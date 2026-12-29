@@ -29,17 +29,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .btn:hover{background:#ece8d8}.btn-primary{background:var(--olive);color:#fff}.btn-primary:hover{background:#4b5237}
 
 /* 내 소개 */
-.intro{display:flex;align-items:center;gap:40px;margin-top:22px}
+.intro{display:flex;align-items:center;gap:32px}.intro .main-label{margin-bottom:6px}.intro h1{font-size:clamp(44px,5vw,56px)}.intro .role{margin-top:8px}.intro .lead{margin-top:12px}.intro .about-text{margin-bottom:12px}
 /* 배경 그림은 맨 위 소개 부분에만: 화면 폭 전체로 넓힙니다 */
 .about{max-width:none;padding-top:0}.about>*{max-width:1116px;margin-left:auto;margin-right:auto}
-.about>.intro-band{max-width:none;margin:0 -5.6%;padding:56px 5.6% 60px;background:linear-gradient(90deg,rgba(251,249,243,.94) 0%,rgba(251,249,243,.9) 66%,rgba(251,249,243,.3) 88%,rgba(251,249,243,.08) 100%),url("../images/about-bg.webp") center 42%/cover}.intro-band>*{max-width:1116px;margin-left:auto;margin-right:auto}
-.portrait{flex:0 0 200px;width:200px;height:250px;object-fit:cover;background:#fff;border:1px solid #cfc5aa}
+.about>.intro-band{max-width:none;margin:0 -5.6%;min-height:56vw;padding:32px 5.6%;background:#dfe3d3 url("../images/about-bg.webp") center bottom/cover}
+/* 그림은 원래 색 그대로 두고, 글자는 밝은 판 위에 올립니다 */
+.intro-card{max-width:900px;margin-left:max(0px,calc((100% - 1116px)/2));padding:20px 28px 22px;background:rgba(251,249,243,.9);border-radius:14px}
+.portrait{flex:0 0 176px;width:176px;height:220px;object-fit:cover;background:#fff;border:1px solid #cfc5aa}
 .intro-text{min-width:0}
 .name-ko{font-size:22px;line-height:1.4}
 h1{font:400 clamp(44px,5.4vw,64px)/1.1 var(--serif);letter-spacing:-1.5px}
 .role{margin-top:12px;font-size:17px;font-weight:700;color:var(--olive)}
 .lead{margin-top:16px;font-size:17px;font-weight:700}
-.about-text{max-width:540px;margin:4px 0 16px;color:var(--text)}
+.about-text{max-width:720px;margin:4px 0 16px;color:var(--text)}
 .columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;padding:34px 0;border-bottom:1px solid var(--line)}
 .columns .label,.skills .label{margin-bottom:16px}
 .rows li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;margin-bottom:16px}
@@ -95,17 +97,17 @@ footer{padding:22px 5%;border-top:1px solid var(--line);font-size:13px;color:var
   .main-nav{flex-direction:column;gap:4px}.nav-link{padding:10px 14px}
   .sub-nav{display:grid;margin:0 0 6px 20px;border-left:1px solid #d5ccb4}.sub-nav a{padding:6px 14px;font-size:14.5px;color:var(--text)}.sub-nav a:hover,.sub-nav a.active{color:var(--olive);font-weight:700}
   .side-foot{display:grid;gap:4px;margin-top:auto;padding:24px 10px 0;font-size:12.5px;line-height:1.5;color:var(--text)}.side-foot a:hover{text-decoration:underline}.side-foot small{font-size:12px;color:var(--muted)}
-  .section{padding:60px 60px}.about{padding-top:0}.about>.intro-band{margin:0 -60px;padding:60px 60px 64px}
+  .section{padding:60px 60px}.about{padding-top:0}.about>.intro-band{margin:0 -60px;min-height:min(calc((100vw - var(--side-width))*.6),820px);padding:24px 60px}
   footer{display:none}
 }
-@media(max-width:1099px){.about>.intro-band{background-image:linear-gradient(rgba(251,249,243,.84),rgba(251,249,243,.84)),url("../images/about-bg.webp")}}
+@media(min-width:601px) and (max-width:1299px){.about>.intro-band{padding-bottom:290px;background-position:12% bottom}}
 @media(max-width:900px){
   .columns{grid-template-columns:1fr;gap:32px}.tool-groups,.works-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .project{grid-template-columns:1fr;gap:26px;padding:36px 0}.frame{order:-1}
 }
 @media(max-width:600px){
   .site-header{flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px}.brand span{display:inline;margin-left:7px}
-  html{scroll-padding-top:104px}.section{padding:36px 20px}.about{padding-top:0}.about>.intro-band{margin:0 -20px;padding:36px 20px 40px}
+  html{scroll-padding-top:104px}.section{padding:36px 20px}.about{padding-top:0}.about>.intro-band{margin:0 -20px;min-height:0;padding:16px 16px 70vw;background-size:auto 66vw;background-repeat:no-repeat;background-position:22% bottom;background-color:#f3eee0}.intro-card{padding:20px}
   .intro{flex-direction:column;align-items:flex-start;gap:24px}.portrait{flex-basis:auto;width:150px;height:188px}
   .tool-groups{grid-template-columns:1fr}.works-grid{gap:12px;padding-top:32px}.work-info{padding:12px}.work-title{font-size:15px}.work-badge{left:8px;bottom:8px;padding:3px 9px}
   .filter-btn{padding:7px 14px}.card-title{font-size:22px}.contact-rows div{grid-template-columns:76px minmax(0,1fr)}.modal-content{padding:24px 16px}
