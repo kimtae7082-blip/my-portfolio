@@ -34,13 +34,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .about{max-width:none;padding-top:0}.about>*{max-width:var(--content);margin-left:auto;margin-right:auto}
 .about>.intro-band{max-width:none;margin:0 -5.6%;min-height:56vw;padding:32px 5.6%;background:#dfe3d3 url("../images/about-bg.webp") center bottom/cover}
 /* 그림 아래쪽은 페이지 색으로 부드럽게 이어지고, 글자 뒤는 테두리 없이 살짝만 밝힙니다 */
-.about>.intro-band{position:relative;isolation:isolate}
+.about>.intro-band{position:relative;isolation:isolate;overflow:hidden}
 .intro-band:after{content:"";position:absolute;inset:auto 0 0;height:110px;z-index:-1;background:linear-gradient(rgba(251,249,243,0),var(--paper))}
 .intro-text{position:relative;color:#1f241f;text-shadow:0 0 3px #fbf9f3,0 0 8px #fbf9f3,0 0 14px #fbf9f3}
 .intro-text:before{content:"";position:absolute;inset:-30px -70px -30px -50px;z-index:-1;background:radial-gradient(closest-side,rgba(251,249,243,.72),rgba(251,249,243,.6) 55%,rgba(251,249,243,0))}
 .intro-text .about-text{color:#2b302a;font-weight:500}.intro-text .role{color:#465026}.intro-text .main-label{color:#5f4d22}.intro-text .tag{background:#efebda;text-shadow:none}
 .intro-card{max-width:900px;margin-left:max(0px,calc((100% - var(--content))/2));padding:20px 0 22px}
-.portrait{flex:0 0 176px;width:176px;height:220px;object-fit:cover;background:#fff;border:1px solid #cfc5aa}
 .intro-text{min-width:0}
 .name-ko{font-size:22px;line-height:1.4}
 h1{font:400 clamp(44px,5.4vw,64px)/1.1 var(--serif);letter-spacing:-1.5px}
@@ -102,7 +101,7 @@ footer{padding:22px 5%;border-top:1px solid var(--line);font-size:13px;color:var
   .main-nav{flex-direction:column;gap:4px}.nav-link{padding:10px 14px}
   .sub-nav{display:grid;margin:0 0 6px 20px;border-left:1px solid #d5ccb4}.sub-nav a{padding:6px 14px;font-size:14.5px;color:var(--text)}.sub-nav a:hover,.sub-nav a.active{color:var(--olive);font-weight:700}
   .side-foot{display:grid;gap:4px;margin-top:auto;padding:24px 10px 0;font-size:12.5px;line-height:1.5;color:var(--text)}.side-foot a:hover{text-decoration:underline}.side-foot small{font-size:12px;color:var(--muted)}
-  .section{padding:60px 60px}.about{padding-top:0}.about>.intro-band{margin:0 -60px;min-height:calc((100vw - var(--side-width))*.4);padding:28px 60px 70px;background-position:center 48%}.intro-card{max-width:760px}
+  .section{padding:60px 60px}.about{padding-top:0}.about>.intro-band{margin:0 -60px;min-height:calc((100vw - var(--side-width))*.46);padding:18px 60px 70px;background-position:center 10%}.intro-card{max-width:760px}
   footer{display:none}
 }
 @media(min-width:601px) and (max-width:1099px){.about>.intro-band{padding-bottom:290px;background-position:12% bottom}}
@@ -113,7 +112,7 @@ footer{padding:22px 5%;border-top:1px solid var(--line);font-size:13px;color:var
 @media(max-width:600px){
   .site-header{flex-wrap:wrap;justify-content:center;gap:6px;padding:10px 12px}.brand span{display:inline;margin-left:7px}
   html{scroll-padding-top:104px}.section{padding:36px 20px}.about{padding-top:0}.about>.intro-band{margin:0 -20px;min-height:0;padding:16px 16px 70vw;background-size:auto 66vw;background-repeat:no-repeat;background-position:22% bottom;background-color:#f3eee0}.intro-card{padding:20px 4px}.intro-text:before{display:none}.intro-band:after{height:70px}
-  .intro{flex-direction:column;align-items:flex-start;gap:24px}.portrait{flex-basis:auto;width:150px;height:188px}
+  .intro{display:block}
   .tool-groups{grid-template-columns:1fr}.works-grid{gap:12px;padding-top:32px}.work-info{padding:12px}.work-title{font-size:15px}.work-badge{left:8px;bottom:8px;padding:3px 9px}
   .filter-btn{padding:7px 14px}.card-title{font-size:22px}.contact-rows div{grid-template-columns:76px minmax(0,1fr)}.modal-content{padding:24px 16px}
 }
