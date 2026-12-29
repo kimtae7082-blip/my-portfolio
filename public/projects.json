@@ -47,9 +47,8 @@
       "Premiere Pro"
     ],
     "type": "video",
-    "demoUrl": "https://www.youtube.com/watch?v=X66iLcSJcc8",
-    "githubUrl": null,
-    "youtubeId": "X66iLcSJcc8"
+    "demoUrl": null,
+    "githubUrl": null
   },
   {
     "id": 4,
@@ -63,6 +62,9 @@
       "AI Video"
     ],
     "link": "#",
-    "type": "video"
+    "type": "video",
+    "githubUrl": null,
+    "demoUrl": "https://www.youtube.com/watch?v=X66iLcSJcc8",
+    "youtubeId": "X66iLcSJcc8"
   }
 ]
