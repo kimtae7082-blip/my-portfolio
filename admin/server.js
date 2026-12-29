@@ -106,9 +106,15 @@ api.post('/resume', wrap(async (req, res) => {
   const rows = value => (Array.isArray(value) ? value : []).slice(0, 30).map(row => ({ name: text(row?.name, 100), place: text(row?.place, 100), period: text(row?.period, 40), detail: text(row?.detail, 600) }));
   const email = text(req.body.email, 120);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw fail('이메일 주소를 다시 확인해 주세요.');
+  const lines = (value, count, max) => (Array.isArray(value) ? value : []).map(line => text(line, max)).filter(Boolean).slice(0, count);
+  const about = req.body.about || {};
   writeFile(RESUME, {
     job: text(req.body.job, 100), strengths: (Array.isArray(req.body.strengths) ? req.body.strengths : []).slice(0, 3).map(value => text(value, 120)),
-    career: rows(req.body.career), school: rows(req.body.school), training: rows(req.body.training), certificates: rows(req.body.certificates), email
+    career: rows(req.body.career), school: rows(req.body.school), training: rows(req.body.training), certificates: rows(req.body.certificates), email,
+    about: {
+      title: text(about.title, 100), subtitle: text(about.subtitle, 100), text: text(about.text, 1000), tags: lines(about.tags, 10, 30), work: lines(about.work, 8, 120),
+      skills: (Array.isArray(about.skills) ? about.skills : []).map(skill => ({ name: text(skill?.name, 40), level: Math.min(100, Math.max(0, Math.round(Number(skill?.level) || 0))) })).filter(skill => skill.name).slice(0, 10)
+    }
   });
   res.json({ ok: true });
 }));

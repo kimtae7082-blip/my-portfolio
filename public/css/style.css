@@ -87,3 +87,8 @@ h2,h3,.role,.intro,.card-desc,.profile p,.profile-row dd{word-break:keep-all;ove
 @media(max-width:520px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-link{padding:8px 6px;font-size:12.5px}.resume-grid>div{padding:20px 18px}.timeline li{grid-template-columns:1fr;gap:3px}}
 @media(min-width:521px) and (max-width:1000px){.header-cta{display:none}nav{gap:4px}.nav-link{padding:8px 11px;font-size:14px}}
 @media(min-width:521px) and (max-width:600px){nav{gap:0}.nav-link{padding:8px 7px;font-size:13px}}
+
+/* 소개 아래 카드 */
+.about-card{background:#faf7ee;border:1px solid #e0d8c3;border-radius:16px;padding:26px 28px}.about-card[hidden]{display:none}.about-card .project-meta{margin:0 0 8px}.about-card h3{font:700 20px/1.45 var(--sans);margin:0 0 10px;word-break:keep-all}.about-card h4{font:700 15px/1.4 var(--sans);color:#495440;margin:24px 0 12px}.about-card>p:not(.project-meta){margin:0;font-size:14.5px;line-height:1.8;word-break:keep-all}.about-card .tags{margin:16px 0 0}.about-card .strengths{margin:0;gap:9px}.about-card .strength{font-size:14.5px}
+.skill-bars{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:24px}.skill-bars li>div:first-child{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:9px}.skill-bars li>div:first-child span:last-child{color:var(--gold)}.track{height:8px;border-radius:9px;background:#e6dfcb;overflow:hidden}.track span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b79a55,#69734d)}
+@media(max-width:520px){.about-card{padding:22px 18px}}

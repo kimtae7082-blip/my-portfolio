@@ -67,5 +67,40 @@
       "detail": ""
     }
   ],
-  "email": "kimtae7082@gmail.com"
+  "email": "kimtae7082@gmail.com",
+  "about": {
+    "title": "기획 의도를 화면에 정확하게 구현합니다.",
+    "subtitle": "Video Editor · Graphic Designer",
+    "text": "안녕하세요. 영상 편집과 그래픽 디자인을 통해 사용자가 내용을 빠르게 이해하고 오래 기억할 수 있는 콘텐츠를 제작하고 있습니다. 기업 홍보 영상, 광고 영상, SNS 콘텐츠, 상세 페이지와 브랜드 디자인 등 다양한 작업을 경험하며 기획 의도와 시각적 완성도를 함께 고려하고 있습니다.",
+    "tags": [
+      "Video Editing",
+      "Motion Graphics",
+      "Visual Design",
+      "Brand Contents"
+    ],
+    "work": [
+      "영상 흐름과 리듬을 고려한 컷 편집",
+      "타이포그래피와 그래픽 기반 모션 제작",
+      "브랜드 분위기에 맞춘 비주얼 디자인",
+      "스토리보드와 기획 의도에 따른 화면 구성"
+    ],
+    "skills": [
+      {
+        "name": "Photoshop",
+        "level": 82
+      },
+      {
+        "name": "Illustrator",
+        "level": 75
+      },
+      {
+        "name": "Premiere Pro",
+        "level": 90
+      },
+      {
+        "name": "After Effects",
+        "level": 85
+      }
+    ]
+  }
 }
