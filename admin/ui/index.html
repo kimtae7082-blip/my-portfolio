@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>작품 관리</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1>작품 관리</h1>
+      <a href="/" target="_blank" class="plain">내 포트폴리오 보기 ↗</a>
+      <div class="publish"><span id="status" role="status"></span><button id="publish" class="main">GitHub에 올리기</button></div>
+    </div>
+  </header>
+  <main>
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="목록 고르기"><button data-kind="works" aria-pressed="true">영상 · 디자인 작품</button><button data-kind="projects" aria-pressed="false">대표 프로젝트</button></div>
+      <button id="add" class="main big">+ 새로 추가</button>
+    </div>
+    <p id="hint" class="hint"></p>
+    <div id="list" class="list"></div>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="form" novalidate>
+      <div class="form-head"><h2 id="editor-title"></h2><button type="button" class="close" aria-label="닫기">×</button></div>
+      <div class="kinds" id="types" role="radiogroup" aria-label="종류"></div>
+
+      <div id="drop" class="drop" data-for="works">
+        <input type="file" id="file"><div id="preview" class="preview"></div>
+        <label for="file"><strong id="drop-title"></strong><span id="drop-help"></span></label>
+      </div>
+      <label class="field" id="youtube-field">유튜브 주소 <small id="youtube-help"></small><input name="youtube" inputmode="url" placeholder="https://youtu.be/..."></label>
+      <label class="field" id="link-field">연결할 주소 <small>누르면 열리는 사이트</small><input name="link" inputmode="url" placeholder="https://"></label>
+
+      <label class="field">제목<input name="title" maxlength="80" placeholder="예: 카페 홍보 영상"></label>
+      <label class="field">설명 <small>한두 문장이면 충분해요</small><textarea name="description" rows="3" maxlength="600"></textarea></label>
+      <label class="field">태그 <small>쉼표로 나눠 적어요</small><input name="tags" placeholder="예: Motion, After Effects"></label>
+      <div class="pair" data-for="works">
+        <label class="field">분류<input name="label" maxlength="40" list="labels"><datalist id="labels"></datalist></label>
+        <label class="field">사용 도구<input name="tools" maxlength="100" placeholder="예: After Effects"></label>
+      </div>
+      <div class="thumb-row" data-for="works"><img id="thumb" alt="썸네일 미리보기" hidden><div><strong>썸네일</strong><p id="thumb-help"></p><button type="button" id="thumb-frame" class="soft" hidden>지금 화면을 썸네일로</button> <label class="soft" for="thumb-file">다른 그림으로 바꾸기</label><input type="file" id="thumb-file" accept="image/*"></div></div>
+
+      <p id="error" class="error" role="alert"></p>
+      <div class="actions"><button type="button" class="soft close">취소</button><button class="main big" id="save">저장</button></div>
+    </form>
+  </dialog>
+  <dialog id="ask" class="small" aria-labelledby="ask-text"><p id="ask-text"></p><div class="actions"><button class="soft" value="no">취소</button><button class="danger" value="yes">지우기</button></div></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

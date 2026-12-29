@@ -4,7 +4,8 @@
   "description": "AI 데이터 저널리스트 포트폴리오 웹",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "admin": "node admin/server.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

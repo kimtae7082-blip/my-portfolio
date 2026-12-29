@@ -1,4 +1,4 @@
-// 영상·디자인 작업 목록입니다. 작품을 추가하려면 public/works.json에 항목을 하나 더 적으세요.
+// 영상·디자인 작업 목록입니다. 작품은 manage-works.bat(작품 관리 화면)에서 추가하고 고칠 수 있습니다.
 document.addEventListener('DOMContentLoaded', async () => {
   const grid = document.getElementById('works-grid'), modal = document.getElementById('work-modal'), body = document.getElementById('work-body');
   const filters = [...document.querySelectorAll('.work-filter')];
@@ -8,7 +8,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   function open(work) {
     const title = el('h2', '', work.title); title.id = 'work-name';
     body.replaceChildren(el('p', 'project-meta', work.label), title, el('p', '', work.description));
-    if (work.video) {
+    if (/^[A-Za-z0-9_-]{11}$/.test(work.youtubeId || '')) {
+      const frame = el('iframe', 'work-video work-youtube');
+      Object.assign(frame, { src: 'https://www.youtube-nocookie.com/embed/' + work.youtubeId, title: work.title + ' 영상', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', referrerPolicy: 'strict-origin-when-cross-origin' });
+      body.append(frame);
+    } else if (work.video) {
       const video = el('video', 'work-video');
       Object.assign(video, { src: work.video, poster: work.thumb, controls: true, autoplay: true, playsInline: true });
       video.setAttribute('aria-label', work.title + ' 영상');
@@ -25,7 +29,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function render(type) {
     grid.replaceChildren(...works.filter(work => type === 'all' || work.type === type).map(work => {
-      const linked = !work.video && !work.image && work.link;
+      const linked = !work.video && !work.image && !work.youtubeId && work.link;
       const card = el(linked ? 'a' : 'button', 'work-card');
       if (linked) Object.assign(card, { href: work.link, target: '_blank', rel: 'noopener noreferrer' });
       else { card.type = 'button'; card.addEventListener('click', () => open(work)); }
