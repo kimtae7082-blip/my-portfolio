@@ -38,7 +38,7 @@ function draw() {
     picture.append(make('span', { textContent: item.type === 'design' ? '디자인' : item.type === 'video' ? '영상' : '웹사이트' }));
     const move = (label, to, name) => make('button', { textContent: label, ariaLabel: `${item.title} ${name}`, title: name, disabled: to < 0 || to >= list.length, onclick: () => reorder(item.id, to) });
     const card = make('article', { className: 'item' }, picture, make('div', { className: 'info' }, make('strong', { textContent: item.title }), make('p', { textContent: item.description })),
-      make('div', { className: 'row' }, make('button', { className: 'edit', textContent: '수정', ariaLabel: item.title + ' 수정', onclick: () => edit(item) }), move('←', index - 1, '앞으로'), move('→', index + 1, '뒤로'),
+      make('div', { className: 'row' }, make('button', { className: 'edit', textContent: '수정', ariaLabel: item.title + ' 수정', onclick: () => edit(item) }), move('앞으로', index - 1, '앞으로'), move('뒤로', index + 1, '뒤로'),
         make('button', { className: 'del', textContent: '삭제', ariaLabel: item.title + ' 삭제', onclick: () => remove(item) })));
     picture.addEventListener('dragstart', event => { dragged = item.id; event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', item.title); card.classList.add('drag'); });
     picture.addEventListener('dragend', () => { dragged = null; card.classList.remove('drag'); });

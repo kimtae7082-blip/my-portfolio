@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       else { card.type = 'button'; card.addEventListener('click', () => open(work)); }
       const thumb = el('span', 'work-thumb'), image = el('img');
       Object.assign(image, { src: work.thumb, alt: '', loading: 'lazy' });
-      thumb.append(image, el('span', 'work-badge', linked ? '기존 포트폴리오에서 보기 ↗' : work.type === 'video' ? '▶ 영상 보기' : '크게 보기'));
+      thumb.append(image, el('span', 'work-badge', linked ? '기존 포트폴리오에서 보기' : work.type === 'video' ? '영상 보기' : '크게 보기'));
       const info = el('span', 'work-info'), tags = el('span', 'tags');
       tags.append(...work.tags.map(tag => el('span', 'tag', tag)));
       info.append(el('span', 'project-meta', work.label), el('strong', 'work-title', work.title), tags);

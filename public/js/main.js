@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const sectionId = index => 'project-' + (index + 1);
   const openModal = project => {
     if (!/^[A-Za-z0-9_-]{11}$/.test(project.youtubeId || '')) return;
-    modalBody.innerHTML = '<h2>' + esc(project.title) + '</h2><p>' + esc(project.description) + '</p><div class="video-container"><iframe title="프로젝트 영상" src="https://www.youtube-nocookie.com/embed/' + esc(project.youtubeId) + '" allowfullscreen></iframe></div><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="' + safeUrl(project.demoUrl) + '">YouTube에서 보기 ↗</a>';
+    modalBody.innerHTML = '<h2>' + esc(project.title) + '</h2><p>' + esc(project.description) + '</p><div class="video-container"><iframe title="프로젝트 영상" src="https://www.youtube-nocookie.com/embed/' + esc(project.youtubeId) + '" allowfullscreen></iframe></div><a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="' + safeUrl(project.demoUrl) + '">YouTube에서 보기</a>';
     modal.showModal();
   };
   function render(category = 'all') {
@@ -22,11 +22,11 @@ document.addEventListener('DOMContentLoaded', () => {
       article.id = sectionId(index);
       const isVideo = project.type === 'video', demo = safeUrl(project.demoUrl), github = safeUrl(project.githubUrl);
       let buttons = '';
-      if (isVideo && project.youtubeId) buttons += '<button class="btn btn-primary open-modal">영상 보기 ▷</button>';
+      if (isVideo && project.youtubeId) buttons += '<button class="btn btn-primary open-modal">영상 보기</button>';
       else if (demo) buttons += '<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="' + demo + '">앱 방문 </a>';
       if (github) buttons += '<a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="' + github + '">들어가기 </a>';
       if (!buttons) buttons = '<span class="unavailable">' + esc(project.status || '아직 등록된 결과물 링크가 없습니다.') + '</span>';
-      article.innerHTML = '<div><p class="project-meta">' + esc(project.category) + '</p><h3 class="card-title">' + esc(project.title) + '</h3><p class="card-desc">' + esc(project.description) + '</p><div class="tags">' + (project.tags || []).map(tag => '<span class="tag">' + esc(tag) + '</span>').join('') + '</div><div class="btn-group">' + buttons + '</div></div><div class="project-visual ' + (isVideo ? 'video' : '') + '"><div class="visual-top"><span>' + (isVideo ? 'VIDEO CONTENT' : 'WEB APPLICATION') + '</span><span>' + (isVideo ? '▷' : '↗') + '</span></div><div class="visual-center">' + (isVideo ? 'AI 영상<br>콘텐츠' : esc(project.visualTitle || '웹 프로젝트')) + '</div><div class="visual-label">' + esc((project.tags || []).slice(0,3).join(' · ')) + '</div></div>';
+      article.innerHTML = '<div><p class="project-meta">' + esc(project.category) + '</p><h3 class="card-title">' + esc(project.title) + '</h3><p class="card-desc">' + esc(project.description) + '</p><div class="tags">' + (project.tags || []).map(tag => '<span class="tag">' + esc(tag) + '</span>').join('') + '</div><div class="btn-group">' + buttons + '</div></div><div class="project-visual ' + (isVideo ? 'video' : '') + '"><div class="visual-top"><span>' + (isVideo ? 'VIDEO CONTENT' : 'WEB APPLICATION') + '</span></div><div class="visual-center">' + (isVideo ? 'AI 영상<br>콘텐츠' : esc(project.visualTitle || '웹 프로젝트')) + '</div><div class="visual-label">' + esc((project.tags || []).slice(0,3).join(' · ')) + '</div></div>';
       article.querySelector('.open-modal')?.addEventListener('click', () => openModal(project));
       grid.appendChild(article);
     });
