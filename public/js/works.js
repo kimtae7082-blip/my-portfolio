@@ -3,8 +3,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const grid = document.getElementById('works-grid'), modal = document.getElementById('work-modal'), body = document.getElementById('work-body');
   const filters = [...document.querySelectorAll('.work-filter')];
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node; };
-  const more = document.getElementById('works-more');
-  let works = [], current = 'all', expanded = false;
+  let works = [];
 
   function open(work) {
     const title = el('h2', '', work.title); title.id = 'work-name';
@@ -29,13 +28,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function render(type) {
-    current = type;
-    let list = works.filter(work => type === 'all' || work.type === type);
-    // '전체'에서는 영상 3개와 디자인 3개만 먼저 보여 줍니다.
-    const brief = ['video', 'design'].flatMap(kind => list.filter(work => work.type === kind).slice(0, 3));
-    more.hidden = type !== 'all' || expanded || brief.length === list.length;
-    more.textContent = '영상 · 디자인 작품 ' + list.length + '개 모두 보기';
-    if (!more.hidden) list = brief;
+    const list = works.filter(work => type === 'all' || work.type === type);
     grid.hidden = !list.length;
     grid.replaceChildren(...list.map(work => {
       const linked = !work.video && !work.image && !work.youtubeId && work.link;
@@ -53,7 +46,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }));
   }
 
-  more.addEventListener('click', () => { const from = grid.children.length; expanded = true; render(current); grid.children[from]?.focus({ preventScroll: true }); });
   filters.forEach(button => button.addEventListener('click', () => {
     filters.forEach(item => { item.classList.toggle('active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
     render(button.dataset.type);
@@ -67,6 +59,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!response.ok) throw new Error('works.json ' + response.status);
     works = await response.json();
     render('all');
+    // works.html#video 처럼 주소 끝에 분류를 적으면 그 작품만 먼저 보여 줍니다.
+    filters.find(button => button.dataset.type === location.hash.slice(1))?.click();
   } catch (error) {
     grid.textContent = '작업 목록을 불러오지 못했습니다.';
     console.error(error);

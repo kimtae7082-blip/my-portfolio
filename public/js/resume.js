@@ -7,6 +7,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const response = await fetch('/resume.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('resume.json ' + response.status);
     const resume = await response.json();
+    // 작품 페이지에는 연락처만 있으므로 소개 내용은 내 소개 페이지에서만 채웁니다.
+    if ($('intro')) {
     if (resume.job) $('job').textContent = resume.job;
     $('strengths').replaceChildren(...resume.strengths.map(text => slot('li', 'strength', text)));
     for (const key of ['career', 'school', 'training', 'certificates']) {
@@ -30,6 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         head.append(el('span', '', skill.name), el('span', '', skill.level + '%')); fill.style.width = skill.level + '%'; track.append(fill); row.append(head, track);
         return row;
       }));
+    }
     }
     if (resume.email) { const link = el('a', '', resume.email); link.href = 'mailto:' + resume.email; $('email').replaceChildren(link); }
     else $('email').className = 'blank';

@@ -40,20 +40,13 @@ document.addEventListener('DOMContentLoaded', () => {
   modal.querySelector('.close-btn').addEventListener('click', () => modal.close());
   modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
   modal.addEventListener('close', () => modalBody.replaceChildren());
-  document.querySelector('nav').addEventListener('click', e => {
-    const link = e.target.closest('a');
-    if (!link) return;
-    if (link.closest('.project-nav')) setFilter('all');
-    document.querySelectorAll('nav a').forEach(a => {a.classList.toggle('active', a === link); a.removeAttribute('aria-current');});
-    link.setAttribute('aria-current', 'location');
-  });
   async function load() {
     try {
       const response = await fetch('/projects.json', { cache: 'no-store' });
       if (!response.ok) throw new Error('API call failed');
       projects = await response.json();
       projectNav.innerHTML = projects.map((project,index) => '<a href="#' + sectionId(index) + '">' + esc(project.title) + '</a>').join('');
-      render();
+      render(filters.find(btn => btn.classList.contains('active'))?.dataset.category);
     } catch (err) {
       grid.textContent = '프로젝트를 불러오지 못했습니다. Node.js 서버가 실행 중인지 확인하세요.';
       console.error(err);
