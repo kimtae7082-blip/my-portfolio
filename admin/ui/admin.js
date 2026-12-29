@@ -67,8 +67,8 @@ function resumeRow(key, item = {}) {
   return row;
 }
 function skillRow(skill = {}) {
-  const row = make('div', { className: 'skill-row' });
-  row.append(input('프로그램', skill.name, { name: 'skill' }), input('숙련도 (%)', skill.level ?? '', { name: 'level', type: 'number', min: 0, max: 100 }), make('button', { type: 'button', className: 'soft', textContent: '지우기', onclick: () => row.remove() }));
+  const row = make('div', { className: 'skill-row' }); row.dataset.level = skill.level ?? 0;
+  row.append(input('프로그램', skill.name, { name: 'skill' }), make('button', { type: 'button', className: 'soft', textContent: '지우기', onclick: () => row.remove() }));
   return row;
 }
 function drawResume() {
@@ -87,7 +87,7 @@ $('#resume-form').addEventListener('submit', event => {
   const box = $('#resume-form'), body = { job: box.querySelector('[name=job]').value, email: box.querySelector('[name=email]').value, strengths: [...box.querySelectorAll('[name=strength]')].map(node => node.value) };
   for (const key of Object.keys(GROUPS)) body[key] = [...box.querySelectorAll(`#r-${key} .resume-row`)].map(row => Object.fromEntries([...row.querySelectorAll('[name]')].map(node => [node.name, node.value])));
   const value = name => box.querySelector(`[name=${name}]`).value;
-  body.about = { title: value('about-title'), text: value('about-text'), tags: value('about-tags').split(','), work: value('about-work').split('\n'), dataWork: value('about-dataWork').split('\n'), dataTools: value('about-dataTools').split('\n'), skills: [...box.querySelectorAll('.skill-row')].map(row => ({ name: row.querySelector('[name=skill]').value, level: row.querySelector('[name=level]').value })) };
+  body.about = { title: value('about-title'), text: value('about-text'), tags: value('about-tags').split(','), work: value('about-work').split('\n'), dataWork: value('about-dataWork').split('\n'), dataTools: value('about-dataTools').split('\n'), skills: [...box.querySelectorAll('.skill-row')].map(row => ({ name: row.querySelector('[name=skill]').value, level: row.dataset.level })) };
   run(() => post('/resume', body), '저장했어요. 다 바꿨으면 "GitHub에 올리기"를 눌러 주세요.');
 });
 

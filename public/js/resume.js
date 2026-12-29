@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       const group = (name, chips) => { const box = el('div', 'tool-group'), list = el('div', 'chips'); list.append(...chips); box.append(el('h3', '', name), list); return box; };
       // "데이터: Python · MySQL" 한 줄이 칸 하나가 됩니다.
       const groups = about.dataTools.map(line => { const at = line.indexOf(':'); return group(at > 0 ? line.slice(0, at).trim() : '도구', line.slice(at + 1).split('·').map(tool => tool.trim()).filter(Boolean).map(tool => el('span', 'chip', tool))); });
-      if (about.skills.length) groups.push(group('영상 · 그래픽', about.skills.map(skill => { const chip = el('span', 'chip', skill.name); if (skill.level) chip.append(el('small', '', skill.level + '%')); return chip; })));
+      if (about.skills.length) groups.push(group('영상 · 그래픽', about.skills.map(skill => el('span', 'chip', skill.name))));
       $('tool-groups').replaceChildren(...groups);
     }
     }

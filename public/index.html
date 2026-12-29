@@ -26,10 +26,11 @@
   </header>
   <main>
     <section id="about" class="section about" aria-labelledby="name">
+      <div class="intro-band">
       <p class="label main-label">ABOUT ME</p>
       <div class="intro">
-        <!-- 내 사진으로 바꾸려면 public/images/profile.webp 자리에 사진을 넣으세요. -->
-        <img class="portrait" src="images/profile.webp" width="400" height="500" alt="">
+        <!-- 프로필 사진 자리입니다. 사진이 생기면 이 줄을 <img class="portrait" src="images/사진이름.jpg" alt="김태윤"> 으로 바꾸세요. -->
+        <div class="portrait" aria-hidden="true"></div>
         <div class="intro-text">
           <p class="name-ko">김태윤</p>
           <h1 id="name">Kim Taeyun</h1>
@@ -38,6 +39,7 @@
           <p class="about-text" id="about-text"></p>
           <div id="about-tags" class="tags"></div>
         </div>
+      </div>
       </div>
       <div id="resume" class="columns">
         <section><h2 class="label">학력</h2><ul id="school" class="rows"></ul></section>
