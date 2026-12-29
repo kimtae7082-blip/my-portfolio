@@ -3,7 +3,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const grid = document.getElementById('works-grid'), modal = document.getElementById('work-modal'), body = document.getElementById('work-body');
   const filters = [...document.querySelectorAll('.work-filter')];
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node; };
-  let works = [];
+  const more = document.getElementById('works-more');
+  let works = [], current = 'all', expanded = false;
 
   function open(work) {
     const title = el('h2', '', work.title); title.id = 'work-name';
@@ -28,7 +29,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function render(type) {
-    grid.replaceChildren(...works.filter(work => type === 'all' || work.type === type).map(work => {
+    current = type;
+    let list = works.filter(work => type === 'all' || work.type === type);
+    // '전체'에서는 영상 3개와 디자인 3개만 먼저 보여 줍니다.
+    const brief = ['video', 'design'].flatMap(kind => list.filter(work => work.type === kind).slice(0, 3));
+    more.hidden = type !== 'all' || expanded || brief.length === list.length;
+    more.textContent = '영상 · 디자인 작품 ' + list.length + '개 모두 보기';
+    if (!more.hidden) list = brief;
+    grid.hidden = !list.length;
+    grid.replaceChildren(...list.map(work => {
       const linked = !work.video && !work.image && !work.youtubeId && work.link;
       const card = el(linked ? 'a' : 'button', 'work-card');
       if (linked) Object.assign(card, { href: work.link, target: '_blank', rel: 'noopener noreferrer' });
@@ -44,6 +53,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }));
   }
 
+  more.addEventListener('click', () => { const from = grid.children.length; expanded = true; render(current); grid.children[from]?.focus({ preventScroll: true }); });
   filters.forEach(button => button.addEventListener('click', () => {
     filters.forEach(item => { item.classList.toggle('active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
     render(button.dataset.type);

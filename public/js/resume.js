@@ -21,16 +21,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     const about = resume.about;
     if (about) {
-      $('about-subtitle').textContent = about.subtitle; $('about-title').textContent = about.title; $('about-text').textContent = about.text;
+      $('about-title').textContent = about.title; $('about-text').textContent = about.text;
       $('about-tags').replaceChildren(...about.tags.map(tag => el('span', 'tag', tag)));
-      $('about-work').replaceChildren(...about.work.map(text => el('li', 'strength', text)));
+      for (const [id, list] of [['about-work', about.work], ['data-work', about.dataWork]]) $(id).replaceChildren(...list.map(text => el('li', 'strength', text)));
+      $('data-tools').replaceChildren(...about.dataTools.map(line => { const row = el('div'), at = line.indexOf(':'); row.append(el('dt', '', line.slice(0, Math.max(at, 0)).trim()), el('dd', '', line.slice(at + 1).trim())); return row; }));
       $('about-skills').replaceChildren(...about.skills.map(skill => {
         const row = el('li'), head = el('div'), track = el('div', 'track'), fill = el('span');
         head.append(el('span', '', skill.name), el('span', '', skill.level + '%')); fill.style.width = skill.level + '%'; track.append(fill); row.append(head, track);
         return row;
       }));
     }
-    document.querySelectorAll('.about-card').forEach(card => { card.hidden = !about; });
     if (resume.email) { const link = el('a', '', resume.email); link.href = 'mailto:' + resume.email; $('email').replaceChildren(link); }
     else $('email').className = 'blank';
   } catch (error) { console.error(error); }

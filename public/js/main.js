@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
       article.querySelector('.open-modal')?.addEventListener('click', () => openModal(project));
       grid.appendChild(article);
     });
-    if (!grid.children.length) grid.textContent = '해당 분류에 등록된 프로젝트가 없습니다.';
+    grid.hidden = !grid.children.length;
   }
   function setFilter(category) {
     filters.forEach(btn => {const active = btn.dataset.category === category; btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', String(active));});

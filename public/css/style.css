@@ -92,3 +92,10 @@ h2,h3,.role,.intro,.card-desc,.profile p,.profile-row dd{word-break:keep-all;ove
 .about-card{background:#faf7ee;border:1px solid #e0d8c3;border-radius:16px;padding:26px 28px}.about-card[hidden]{display:none}.about-card .project-meta{margin:0 0 8px}.about-card h3{font:700 20px/1.45 var(--sans);margin:0 0 10px;word-break:keep-all}.about-card h4{font:700 15px/1.4 var(--sans);color:#495440;margin:24px 0 12px}.about-card>p:not(.project-meta){margin:0;font-size:14.5px;line-height:1.8;word-break:keep-all}.about-card .tags{margin:16px 0 0}.about-card .strengths{margin:0;gap:9px}.about-card .strength{font-size:14.5px}
 .skill-bars{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:24px}.skill-bars li>div:first-child{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:9px}.skill-bars li>div:first-child span:last-child{color:var(--gold)}.track{height:8px;border-radius:9px;background:#e6dfcb;overflow:hidden}.track span{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b79a55,#69734d)}
 @media(max-width:520px){.about-card{padding:22px 18px}}
+
+/* 소개 · 기술 · 작품을 하나로 */
+[hidden]{display:none!important}.profile h2{word-break:keep-all}.profile .tags{margin-top:20px}
+.skill-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card-head{display:flex;align-items:center;gap:16px;margin-bottom:20px}.card-head h3{margin:0}.card-head .skill-icon{width:52px;height:52px;flex:none}.card-head .skill-icon i{transform:scale(.7)}
+.tool-list{margin:0}.tool-list div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.6}.tool-list div:first-child{border-top:0;padding-top:0}.tool-list dt{color:var(--gold);font-weight:600}.tool-list dd{margin:0}.skill-cards .skill-bars{margin-top:0;gap:19px}
+.project-list:not([hidden])+.works-grid{margin-top:22px}.more-row{text-align:center;margin-top:26px}.filter-btn{font-size:14px;padding:9px 18px}
+@media(max-width:900px){.skill-cards{grid-template-columns:1fr}}@media(max-width:520px){.tool-list div{grid-template-columns:80px minmax(0,1fr)}.filter-btn{padding:8px 14px}}

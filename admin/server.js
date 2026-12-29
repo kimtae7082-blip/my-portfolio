@@ -112,7 +112,7 @@ api.post('/resume', wrap(async (req, res) => {
     job: text(req.body.job, 100), strengths: (Array.isArray(req.body.strengths) ? req.body.strengths : []).slice(0, 3).map(value => text(value, 120)),
     career: rows(req.body.career), school: rows(req.body.school), training: rows(req.body.training), certificates: rows(req.body.certificates), email,
     about: {
-      title: text(about.title, 100), subtitle: text(about.subtitle, 100), text: text(about.text, 1000), tags: lines(about.tags, 10, 30), work: lines(about.work, 8, 120),
+      title: text(about.title, 100), text: text(about.text, 1000), tags: lines(about.tags, 10, 30), dataWork: lines(about.dataWork, 8, 120), dataTools: lines(about.dataTools, 10, 120), work: lines(about.work, 8, 120),
       skills: (Array.isArray(about.skills) ? about.skills : []).map(skill => ({ name: text(skill?.name, 40), level: Math.min(100, Math.max(0, Math.round(Number(skill?.level) || 0))) })).filter(skill => skill.name).slice(0, 10)
     }
   });

@@ -72,11 +72,12 @@ function skillRow(skill = {}) {
   return row;
 }
 function drawResume() {
-  const resume = data.resume, about = { tags: [], work: [], skills: [], ...resume.about }, skills = make('div', { id: 'r-skills' }, ...about.skills.map(skillRow));
+  const resume = data.resume, about = { tags: [], work: [], dataWork: [], dataTools: [], skills: [], ...resume.about }, skills = make('div', { id: 'r-skills' }, ...about.skills.map(skillRow));
   $('#resume-form').replaceChildren(
     make('fieldset', {}, make('legend', { textContent: '기본' }), input('희망 직무', resume.job, { name: 'job' }), input('공개할 이메일', resume.email, { name: 'email', type: 'email' })),
-    make('fieldset', {}, make('legend', { textContent: 'About 소개' }), input('제목', about.title, { name: 'about-title' }), input('직함', about.subtitle, { name: 'about-subtitle' }), input('소개 글', about.text, { name: 'about-text', rows: 5 }), input('태그 (쉼표로 나눠 적어요)', about.tags.join(', '), { name: 'about-tags' }), input('하는 일 (한 줄에 하나씩)', about.work.join('\n'), { name: 'about-work', rows: 4 })),
-    make('fieldset', {}, make('legend', { textContent: '프로그램 숙련도' }), skills, make('button', { type: 'button', className: 'soft', textContent: '+ 프로그램 추가', onclick: () => skills.append(skillRow()) })),
+    make('fieldset', {}, make('legend', { textContent: 'About 소개' }), input('제목', about.title, { name: 'about-title' }), input('소개 글', about.text, { name: 'about-text', rows: 5 }), input('태그 (쉼표로 나눠 적어요)', about.tags.join(', '), { name: 'about-tags' })),
+    make('fieldset', {}, make('legend', { textContent: '데이터 · 웹 제작' }), input('하는 일 (한 줄에 하나씩)', about.dataWork.join('\n'), { name: 'about-dataWork', rows: 4 }), input('사용 도구 (한 줄에 "이름: 내용")', about.dataTools.join('\n'), { name: 'about-dataTools', rows: 5 })),
+    make('fieldset', {}, make('legend', { textContent: '영상 편집 · 그래픽 제작' }), input('하는 일 (한 줄에 하나씩)', about.work.join('\n'), { name: 'about-work', rows: 4 }), skills, make('button', { type: 'button', className: 'soft', textContent: '+ 프로그램 추가', onclick: () => skills.append(skillRow()) })),
     make('fieldset', { id: 'r-strengths' }, make('legend', { textContent: '나의 강점' }), ...[0, 1, 2].map(index => input(String(index + 1), resume.strengths[index], { name: 'strength', maxLength: 120 }))),
     ...Object.keys(GROUPS).map(key => { const rows = make('div', { id: 'r-' + key }, ...resume[key].map(item => resumeRow(key, item))); return make('fieldset', {}, make('legend', { textContent: GROUPS[key][0] }), rows, make('button', { type: 'button', className: 'soft', textContent: '+ ' + GROUPS[key][0] + ' 칸 추가', onclick: () => rows.append(resumeRow(key)) })); }),
     make('div', { className: 'actions' }, make('button', { className: 'main big', textContent: '저장' })));
@@ -86,7 +87,7 @@ $('#resume-form').addEventListener('submit', event => {
   const box = $('#resume-form'), body = { job: box.querySelector('[name=job]').value, email: box.querySelector('[name=email]').value, strengths: [...box.querySelectorAll('[name=strength]')].map(node => node.value) };
   for (const key of Object.keys(GROUPS)) body[key] = [...box.querySelectorAll(`#r-${key} .resume-row`)].map(row => Object.fromEntries([...row.querySelectorAll('[name]')].map(node => [node.name, node.value])));
   const value = name => box.querySelector(`[name=${name}]`).value;
-  body.about = { title: value('about-title'), subtitle: value('about-subtitle'), text: value('about-text'), tags: value('about-tags').split(','), work: value('about-work').split('\n'), skills: [...box.querySelectorAll('.skill-row')].map(row => ({ name: row.querySelector('[name=skill]').value, level: row.querySelector('[name=level]').value })) };
+  body.about = { title: value('about-title'), text: value('about-text'), tags: value('about-tags').split(','), work: value('about-work').split('\n'), dataWork: value('about-dataWork').split('\n'), dataTools: value('about-dataTools').split('\n'), skills: [...box.querySelectorAll('.skill-row')].map(row => ({ name: row.querySelector('[name=skill]').value, level: row.querySelector('[name=level]').value })) };
   run(() => post('/resume', body), '저장했어요. 다 바꿨으면 "GitHub에 올리기"를 눌러 주세요.');
 });
 
