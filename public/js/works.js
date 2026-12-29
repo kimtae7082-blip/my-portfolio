@@ -48,6 +48,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   filters.forEach(button => button.addEventListener('click', () => {
     filters.forEach(item => { item.classList.toggle('active', item === button); item.setAttribute('aria-pressed', String(item === button)); });
+    document.querySelectorAll('.sub-nav a').forEach(link => link.classList.toggle('active', link.hash === '#' + button.dataset.type));
     render(button.dataset.type);
   }));
   modal.querySelector('.close-btn').addEventListener('click', () => modal.close());
@@ -60,7 +61,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     works = await response.json();
     render('all');
     // works.html#video 처럼 주소 끝에 분류를 적으면 그 작품만 먼저 보여 줍니다.
-    filters.find(button => button.dataset.type === location.hash.slice(1))?.click();
+    const pick = () => filters.find(button => button.dataset.type === location.hash.slice(1))?.click();
+    pick();
+    window.addEventListener('hashchange', () => { pick(); if (!location.hash.startsWith('#contact')) scrollTo(0, 0); });
   } catch (error) {
     grid.textContent = '작업 목록을 불러오지 못했습니다.';
     console.error(error);

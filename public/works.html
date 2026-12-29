@@ -10,26 +10,37 @@
 <body>
   <a class="skip" href="#projects">본문으로 이동</a>
   <header class="site-header">
-    <div class="header-inner">
-      <a href="/" class="brand"><span class="brand-symbol" aria-hidden="true">☀</span><span>Kim Taeyun<small>PORTFOLIO</small></span></a>
-      <nav class="main-nav" aria-label="포트폴리오 메뉴">
-        <a class="nav-link" href="/">내 소개</a>
-        <a class="nav-link active" href="/works.html" aria-current="page">작품</a>
-        <a class="nav-link" href="#contact">연락처</a>
-      </nav>
-      <a class="header-cta" href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
+    <a href="/" class="brand">KIM TAEYUN<span>PORTFOLIO</span></a>
+    <p class="menu-label" aria-hidden="true">MENU</p>
+    <nav class="main-nav" aria-label="포트폴리오 메뉴">
+      <a class="nav-link" href="/">내 소개</a>
+      <a class="nav-link active" href="/works.html" aria-current="page">작품</a>
+      <div class="sub-nav">
+        <a href="/works.html#web">웹 · 데이터</a>
+        <a href="/works.html#video">영상</a>
+        <a href="/works.html#design">디자인</a>
+      </div>
+      <a class="nav-link" href="#contact">연락처</a>
+    </nav>
+    <p class="side-foot"><span data-email></span><a href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">github.com/kimtae7082-blip</a><small>© 2026 Kim Taeyun</small></p>
   </header>
   <main>
     <section id="projects" class="section projects works-page" aria-labelledby="works-title">
-      <div class="section-top"><div><p class="eyebrow">SELECTED WORK</p><h1 id="works-title">Works</h1><p class="works-lead">웹 · 데이터 프로젝트와 영상, 디자인 작품을 모았습니다.</p></div>
+      <div class="section-top"><div><p class="label main-label">SELECTED WORK</p><h1 id="works-title">Works</h1><p class="works-lead">웹 · 데이터 프로젝트와 영상, 디자인 작품을 모았습니다.</p></div>
         <div class="filter-section" role="group" aria-label="작품 분류"><button class="filter-btn work-filter active" data-category="all" data-type="all" aria-pressed="true">전체</button><button class="filter-btn work-filter" data-category="Web / API" data-type="web" aria-pressed="false">웹 · 데이터</button><button class="filter-btn work-filter" data-category="Video" data-type="video" aria-pressed="false">영상</button><button class="filter-btn work-filter" data-category="design" data-type="design" aria-pressed="false">디자인</button></div>
       </div>
       <div id="project-nav" hidden></div>
       <div id="portfolio-grid" class="project-list" aria-live="polite"><p>프로젝트를 불러오는 중…</p></div>
       <div id="works-grid" class="works-grid"></div>
     </section>
-    <section id="contact" class="section contact"><div class="ornament" aria-hidden="true"><span></span><b class="weather-motif"><i>☁</i><i>☀</i><i>☾</i></b><span></span></div><p class="eyebrow">CONTACT</p><h2>Let's Connect</h2><p class="contact-email"><span>이메일</span><span id="email"></span></p><p>프로젝트와 개발 기록은 GitHub에서 확인할 수 있습니다.</p><a class="btn btn-primary" href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">GitHub 프로필</a></section>
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="label main-label">CONTACT</h2>
+      <p class="contact-title">Let's Connect</p>
+      <dl class="contact-rows">
+        <div><dt>EMAIL</dt><dd id="email" data-email></dd></div>
+        <div><dt>GITHUB</dt><dd><a href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">github.com/kimtae7082-blip</a></dd></div>
+      </dl>
+    </section>
     <footer>© 2026 김태윤 · Data, Video &amp; Design Portfolio</footer>
   </main>
   <dialog id="project-modal" aria-label="프로젝트 영상"><div class="modal-content"><button class="close-btn" aria-label="영상 닫기">×</button><div id="modal-body"></div></div></dialog>

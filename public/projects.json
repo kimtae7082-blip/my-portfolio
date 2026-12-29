@@ -15,7 +15,8 @@
     "type": "web",
     "visualTitle": "기상 데이터와 뉴스",
     "githubUrl": "https://weather-news-fastapi.vercel.app/",
-    "demoUrl": null
+    "demoUrl": null,
+    "image": "/images/screen-weather.webp"
   },
   {
     "id": 2,
@@ -33,7 +34,8 @@
     "type": "web",
     "visualTitle": "가족 여행과 지역 탐색",
     "githubUrl": "https://travel-food-weather.vercel.app/",
-    "demoUrl": null
+    "demoUrl": null,
+    "image": "/images/screen-travel.webp"
   },
   {
     "id": 3,

@@ -10,54 +10,56 @@
 <body>
   <a class="skip" href="#about">본문으로 이동</a>
   <header class="site-header">
-    <div class="header-inner">
-      <a href="#about" class="brand"><span class="brand-symbol" aria-hidden="true">☀</span><span>Kim Taeyun<small>PORTFOLIO</small></span></a>
-      <nav class="main-nav" aria-label="포트폴리오 메뉴">
-        <a class="nav-link active" href="/" aria-current="page">내 소개</a>
-        <a class="nav-link" href="/works.html">작품</a>
-        <a class="nav-link" href="#contact">연락처</a>
-      </nav>
-      <a class="header-cta" href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </div>
+    <a href="/" class="brand">KIM TAEYUN<span>PORTFOLIO</span></a>
+    <p class="menu-label" aria-hidden="true">MENU</p>
+    <nav class="main-nav" aria-label="포트폴리오 메뉴">
+      <a class="nav-link active" href="/" aria-current="page">내 소개</a>
+      <a class="nav-link" href="/works.html">작품</a>
+      <div class="sub-nav">
+        <a href="/works.html#web">웹 · 데이터</a>
+        <a href="/works.html#video">영상</a>
+        <a href="/works.html#design">디자인</a>
+      </div>
+      <a class="nav-link" href="#contact">연락처</a>
+    </nav>
+    <p class="side-foot"><span data-email></span><a href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">github.com/kimtae7082-blip</a><small>© 2026 Kim Taeyun</small></p>
   </header>
   <main>
-    <section id="about" class="hero">
-      <div class="hero-art" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow">DATA · VIDEO · DESIGN <span></span></p>
-          <h1>Kim<br>Taeyun</h1>
-          <p class="hero-name">김태윤</p>
+    <section id="about" class="section about" aria-labelledby="name">
+      <p class="label main-label">ABOUT ME</p>
+      <div class="intro">
+        <!-- 내 사진으로 바꾸려면 public/images/profile.webp 자리에 사진을 넣으세요. -->
+        <img class="portrait" src="images/profile.webp" width="400" height="500" alt="">
+        <div class="intro-text">
+          <p class="name-ko">김태윤</p>
+          <h1 id="name">Kim Taeyun</h1>
           <p class="role" id="job">AI 데이터 저널리스트 · 영상 편집 · 그래픽 디자인</p>
-          <p class="intro">데이터에서 이야기를 찾고,<br>웹과 영상, 그래픽으로 쉽게 전합니다.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="/works.html">작품 보기</a>
-            <a class="btn btn-secondary" href="#skills">나의 기술</a>
-          </div>
+          <p class="lead" id="about-title">데이터와 영상으로 이야기를 만드는 김태윤입니다.</p>
+          <p class="about-text" id="about-text"></p>
+          <div id="about-tags" class="tags"></div>
         </div>
       </div>
-    </section>
-    <section id="intro" class="section profile" aria-labelledby="about-title">
-      <div><p class="eyebrow">ABOUT ME</p><h2 id="about-title">데이터와 영상으로 이야기를 만드는 김태윤입니다.</h2><p id="about-text"></p><div id="about-tags" class="tags"></div></div>
-      <div><h3 class="sub-title">나의 강점</h3><ol id="strengths" class="strengths"></ol></div>
-    </section>
-    <section id="resume" class="section resume" aria-labelledby="resume-title">
-      <div class="section-top"><div><p class="eyebrow">CAREER &amp; EDUCATION</p><h2 id="resume-title">Resume</h2></div></div>
-      <div class="resume-grid">
-        <div><h3 class="sub-title">경력</h3><ul id="career" class="timeline"></ul></div>
-        <div><h3 class="sub-title">학력</h3><ul id="school" class="timeline"></ul></div>
-        <div><h3 class="sub-title">교육</h3><ul id="training" class="timeline"></ul></div>
-        <div><h3 class="sub-title">자격증</h3><ul id="certificates" class="timeline"></ul></div>
+      <div id="resume" class="columns">
+        <section><h2 class="label">학력</h2><ul id="school" class="rows"></ul></section>
+        <section><h2 class="label">경력 · 교육</h2><ul id="career" class="rows"></ul><ul id="training" class="rows"></ul></section>
+        <section><h2 class="label">자격증</h2><ul id="certificates" class="rows"></ul></section>
       </div>
-    </section>
-    <section id="skills" class="section skills" aria-labelledby="skills-title">
-      <div class="section-top"><div><p class="eyebrow">MY EXPERTISE</p><h2 id="skills-title">Skills</h2></div></div>
-      <div class="skill-cards">
-        <div class="about-card"><div class="card-head"><span class="skill-icon" aria-hidden="true"><i class="symbol-bars"><b></b><b></b><b></b><b></b></i></span><h3>데이터 · 웹 제작</h3></div><ol id="data-work" class="strengths"></ol><h4>사용 도구</h4><dl id="data-tools" class="tool-list"></dl><a class="card-link" href="/works.html#web">웹 · 데이터 작품 보기</a></div>
-        <div class="about-card"><div class="card-head"><span class="skill-icon" aria-hidden="true"><i class="symbol-play"></i></span><h3>영상 편집 · 그래픽 제작</h3></div><ol id="about-work" class="strengths"></ol><h4>사용 도구</h4><ul id="about-skills" class="skill-bars"></ul><a class="card-link" href="/works.html#video">영상 작품 보기</a><a class="card-link" href="/works.html#design">디자인 작품 보기</a></div>
+      <div class="columns">
+        <section><h2 class="label">나의 강점</h2><ul id="strengths" class="points"></ul></section>
+        <section><h2 class="label">데이터 · 웹 제작</h2><ul id="data-work" class="points"></ul></section>
+        <section><h2 class="label">영상 편집 · 그래픽 제작</h2><ul id="about-work" class="points"></ul></section>
       </div>
+      <section id="skills" class="skills"><h2 class="label">사용 도구</h2><div id="tool-groups" class="tool-groups"></div></section>
+      <p class="actions"><a class="btn btn-primary" href="/works.html">작품 보기</a></p>
     </section>
-    <section id="contact" class="section contact"><div class="ornament" aria-hidden="true"><span></span><b class="weather-motif"><i>☁</i><i>☀</i><i>☾</i></b><span></span></div><p class="eyebrow">CONTACT</p><h2>Let's Connect</h2><p class="contact-email"><span>이메일</span><span id="email"></span></p><p>프로젝트와 개발 기록은 GitHub에서 확인할 수 있습니다.</p><a class="btn btn-primary" href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">GitHub 프로필</a></section>
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="label main-label">CONTACT</h2>
+      <p class="contact-title">Let's Connect</p>
+      <dl class="contact-rows">
+        <div><dt>EMAIL</dt><dd id="email" data-email></dd></div>
+        <div><dt>GITHUB</dt><dd><a href="https://github.com/kimtae7082-blip" target="_blank" rel="noopener noreferrer">github.com/kimtae7082-blip</a></dd></div>
+      </dl>
+    </section>
     <footer>© 2026 김태윤 · Data, Video &amp; Design Portfolio</footer>
   </main>
   <script>if (["#projects", "#works"].includes(location.hash)) location.replace("/works.html");</script>
