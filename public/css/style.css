@@ -121,3 +121,9 @@ footer{padding:22px 5%;border-top:1px solid var(--line);font-size:13px;color:var
 @media(min-width:1500px){:root{--content:1300px}.section:not(.about){max-width:1420px}.intro-card{zoom:1.15}}
 @media(min-width:1700px){:root{--content:1580px}.section:not(.about){max-width:1700px}.intro-card{zoom:1.42}.works-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:2300px){.intro-card{zoom:1.75}}
+/* 연락처: 올리브색 바탕을 화면 폭 전체에 */
+main .section.contact{max-width:none;padding:56px max(5%,calc((100% - var(--content))/2)) 64px;border:0;background:#4d5538;color:#fbf9f3}
+.contact .main-label,.contact-rows dt{color:#e3d3a0}
+.contact-rows div{border-color:rgba(251,249,243,.24)}
+.contact a:focus-visible{outline-color:#e3d3a0}
+@media(min-width:1100px){main .section.contact{padding-left:max(60px,calc((100% - var(--content))/2));padding-right:max(60px,calc((100% - var(--content))/2))}}
