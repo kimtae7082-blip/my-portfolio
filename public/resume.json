@@ -15,17 +15,29 @@
   ],
   "school": [
     {
-      "name": "",
-      "place": "",
-      "period": "",
+      "name": "서울디자인 고등학교",
+      "place": "패션액세서리과",
+      "period": "2018.03~2021.02",
+      "detail": ""
+    },
+    {
+      "name": "한양여자대학교",
+      "place": "영상콘텐츠과",
+      "period": "2021.03~2024.02",
       "detail": ""
     }
   ],
   "training": [
     {
+      "name": "멀티미디어콘텐츠제작전문가",
+      "place": "",
+      "period": "2026.03~2026.09",
+      "detail": ""
+    },
+    {
       "name": "AI 기반 데이터 저널리스트 양성 과정",
       "place": "",
-      "period": "",
+      "period": "2026.09~2026.12",
       "detail": ""
     }
   ],
@@ -33,21 +45,27 @@
     {
       "name": "GTQ 1급",
       "place": "한국생산성본부",
-      "period": "",
+      "period": "2026.06",
       "detail": ""
     },
     {
       "name": "GTQ 2급",
       "place": "한국생산성본부",
-      "period": "",
+      "period": "2018.07",
       "detail": ""
     },
     {
       "name": "컴퓨터그래픽스운용기능사",
       "place": "한국산업인력공단",
-      "period": "",
+      "period": "2020.08",
+      "detail": ""
+    },
+    {
+      "name": "멀티미디어콘텐츠제작전문가",
+      "place": "한국산업인력공단",
+      "period": "2026.12",
       "detail": ""
     }
   ],
-  "email": ""
+  "email": "kimtae7082@gmail.com"
 }
