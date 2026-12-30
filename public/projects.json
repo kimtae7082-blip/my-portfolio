@@ -99,7 +99,7 @@
   {
     "id": 3,
     "title": "AI 뉴스 / AI 저널리즘 영상 콘텐츠",
-    "category": "Web / API",
+    "category": "Video",
     "description": "AI 툴과 생성형 콘텐츠 워크플로우(Runway, ElevenLabs, HeyGen 등)를 활용하여 기획 및 제작한 뉴스 및 정보 전달 영상 프로젝트입니다.",
     "tags": [
       "AI Video",
@@ -107,9 +107,10 @@
       "Content",
       "Premiere Pro"
     ],
-    "type": "web",
-    "demoUrl": null,
-    "githubUrl": "https://share.synthesia.io/6ec9046b-a91d-486f-8dee-fa3f0b1a84a4"
+    "type": "video",
+    "demoUrl": "https://www.youtube.com/watch?v=HDXEn9fQiKE",
+    "githubUrl": null,
+    "youtubeId": "HDXEn9fQiKE"
   },
   {
     "id": 4,
