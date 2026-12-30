@@ -24,11 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
       let buttons = '';
       if (isVideo && project.youtubeId) buttons += '<button class="btn btn-primary open-modal">영상 보기</button>';
       else if (demo) buttons += '<a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="' + demo + '">앱 방문 </a>';
-      if (github) buttons += '<a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="' + github + '">들어가기 </a>';
+      if (github) buttons += '<a class="btn btn-secondary" target="_blank" rel="noopener noreferrer" href="' + github + '">' + (/^https:\/\/github\.com\//.test(github) ? 'GitHub 보기' : '들어가기') + '</a>';
       if (!buttons) buttons = '<span class="unavailable">' + esc(project.status || '아직 등록된 결과물 링크가 없습니다.') + '</span>';
       const thumb = project.image || (isVideo && project.youtubeId ? 'https://i.ytimg.com/vi/' + project.youtubeId + '/hqdefault.jpg' : '');
       const label = isVideo ? '<span>VIDEO</span>' : '';
-      article.innerHTML = '<div class="project-text"><p class="project-meta">PROJECT ' + String(index + 1).padStart(2, '0') + ' · ' + esc(project.category) + '</p><h2 class="card-title">' + esc(project.title) + '</h2><p class="card-desc">' + esc(project.description) + '</p><div class="tags">' + (project.tags || []).map(tag => '<span class="tag">' + esc(tag) + '</span>').join('') + '</div><div class="btn-group">' + buttons + '</div></div><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i>' + label + '</div><div class="frame-view ' + (thumb ? '' : 'art') + '">' + (thumb ? '<img src="' + esc(thumb) + '" alt="' + esc(project.title) + ' 화면" loading="lazy">' : '') + '</div></div>';
+      article.innerHTML = '<div class="project-text"><p class="project-meta">PROJECT ' + String(index + 1).padStart(2, '0') + ' · ' + esc(project.category) + '</p>' + (project.team ? '<p class="team"><strong>팀 프로젝트</strong>' + esc(project.team) + '</p>' : '') + '<h2 class="card-title">' + esc(project.title) + '</h2><p class="card-desc">' + esc(project.description) + '</p>' + (project.role ? '<p class="role-note"><strong>맡은 일</strong>' + esc(project.role) + '</p>' : '') + '<div class="tags">' + (project.tags || []).map(tag => '<span class="tag">' + esc(tag) + '</span>').join('') + '</div><div class="btn-group">' + buttons + '</div></div><div class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i>' + label + '</div><div class="frame-view ' + (thumb ? '' : 'art') + '">' + (thumb ? '<img src="' + esc(thumb) + '" alt="' + esc(project.title) + ' 화면" loading="lazy">' : '') + '</div></div>';
       article.querySelector('.open-modal')?.addEventListener('click', () => openModal(project));
       grid.appendChild(article);
     });

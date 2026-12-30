@@ -40,6 +40,63 @@
     "image": "/images/screen-travel.webp"
   },
   {
+    "id": 5,
+    "title": "BTS Data Galaxy",
+    "description": "여러 곳에 흩어진 BTS의 차트, 수상, 영상, 보도 자료를 한곳에서 검색하고, AI 답변의 근거를 원문까지 확인할 수 있는 웹서비스입니다.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "React",
+      "PostgreSQL",
+      "RAG",
+      "Google Cloud"
+    ],
+    "team": "BTS-Trio · 3명 · 2026.12",
+    "role": "데이터 탐사·분석, 차트 비교와 출처 정리",
+    "githubUrl": "https://bts-trio-640337869216.asia-northeast3.run.app/",
+    "image": "/images/screen-bts.webp",
+    "category": "Web / API",
+    "type": "web",
+    "demoUrl": null
+  },
+  {
+    "id": 6,
+    "title": "PENTAGON · Steam 게임 데이터 뉴스",
+    "description": "\"게임은 많아졌는데, 우리의 선택권도 넓어졌을까?\"라는 질문을 Steam 데이터로 살펴보는 인터랙티브 데이터 저널리즘 웹사이트입니다.",
+    "tags": [
+      "Power BI",
+      "Python",
+      "JavaScript",
+      "Three.js",
+      "Google Cloud"
+    ],
+    "team": "TEAM PENTAGON · 5명 · 2026.12",
+    "role": "통계 분석, Power BI, 시각화·수치 교차 검수",
+    "githubUrl": "https://pentagon-project-03-526679508535.asia-northeast3.run.app/",
+    "image": "/images/screen-pentagon.webp",
+    "category": "Web / API",
+    "type": "web",
+    "demoUrl": null
+  },
+  {
+    "id": 7,
+    "title": "서울시장 모의 개표 · 공약 기사",
+    "description": "가상의 개표 데이터로 개표 화면이 바뀌고, 기사 초안이 만들어지고, 사람이 검토한 뒤 공개되는 과정을 보여주는 교육용 프로젝트입니다. 화면의 득표율과 결과는 모두 가상입니다.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "JavaScript"
+    ],
+    "team": "BTS-Trio · 3명 · 2026.11",
+    "role": "DB·서버 연결 설계, 개표 화면과 기사 검토 기능 연결",
+    "githubUrl": "https://github.com/BTS-Trio/2026-Mayor-of-Seoul",
+    "image": "/images/screen-election.webp",
+    "category": "Web / API",
+    "type": "web",
+    "demoUrl": null
+  },
+  {
     "id": 3,
     "title": "AI 뉴스 / AI 저널리즘 영상 콘텐츠",
     "category": "Video",
