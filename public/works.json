@@ -90,6 +90,21 @@
     "video": "/media/video/outdoor-cg.mp4"
   },
   {
+    "id": "work-my9sqh8e",
+    "type": "video",
+    "title": "나이키 광고",
+    "label": "MOTION GRAPHICS",
+    "description": "나이키 제품으로 만든 모션 광고",
+    "tools": "After Effects",
+    "tags": [
+      "Motion",
+      "After Effects",
+      "Typography"
+    ],
+    "thumb": "/media/video/my9sqh7z-owttz.jpg",
+    "video": "/media/video/my9sqh2o-2lki0.mp4"
+  },
+  {
     "id": "nike-shoes",
     "type": "design",
     "title": "나이키 운동화 포스터",
