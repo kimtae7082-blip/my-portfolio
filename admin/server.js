@@ -11,7 +11,10 @@ const PUBLIC = path.join(ROOT, 'public');
 const TRASH = path.join(ROOT, 'admin', 'trash');
 const FILES = { works: path.join(PUBLIC, 'works.json'), projects: path.join(PUBLIC, 'projects.json') };
 const RESUME = path.join(PUBLIC, 'resume.json');
-const TRACKED = ['public/resume.json', 'public/works.json', 'public/projects.json', 'public/media'];
+// 소개·하는 일·사용 도구는 따로 보관합니다. 예전에 켜 둔 관리 창이 이력을 저장해도 지워지지 않습니다.
+const ABOUT = path.join(PUBLIC, 'about.json');
+const VERSION = 2; // admin/ui/admin.js의 VERSION과 같아야 합니다.
+const TRACKED = ['public/resume.json', 'public/about.json', 'public/works.json', 'public/projects.json', 'public/media'];
 const MAX_FILE = 95 * 1024 * 1024; // GitHub는 100MB가 넘는 파일을 받지 않습니다.
 const EXTENSIONS = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif' };
 
@@ -100,7 +103,7 @@ const api = express.Router();
 api.use(express.json({ limit: '1mb' }));
 api.param('kind', (req, res, next, kind) => (Object.hasOwn(FILES, kind) ? next() : next(fail('없는 목록이에요.', 404))));
 
-api.get('/data', wrap(async (req, res) => res.json({ works: read('works'), projects: read('projects'), resume: JSON.parse(fs.readFileSync(RESUME, 'utf8').replace(/^\uFEFF/, '')) })));
+api.get('/data', wrap(async (req, res) => res.json({ version: VERSION, works: read('works'), projects: read('projects'), resume: { ...JSON.parse(fs.readFileSync(RESUME, 'utf8').replace(/^\uFEFF/, '')), about: JSON.parse(fs.readFileSync(ABOUT, 'utf8').replace(/^\uFEFF/, '')) } })));
 
 api.post('/resume', wrap(async (req, res) => {
   const rows = value => (Array.isArray(value) ? value : []).slice(0, 30).map(row => ({ name: text(row?.name, 100), place: text(row?.place, 100), period: text(row?.period, 40), detail: text(row?.detail, 600) }));
@@ -110,11 +113,11 @@ api.post('/resume', wrap(async (req, res) => {
   const about = req.body.about || {};
   writeFile(RESUME, {
     job: text(req.body.job, 100), strengths: (Array.isArray(req.body.strengths) ? req.body.strengths : []).slice(0, 3).map(value => text(value, 120)),
-    career: rows(req.body.career), school: rows(req.body.school), training: rows(req.body.training), certificates: rows(req.body.certificates), email,
-    about: {
+    career: rows(req.body.career), school: rows(req.body.school), training: rows(req.body.training), certificates: rows(req.body.certificates), email
+  });
+  if (req.body.about) writeFile(ABOUT, {
       title: text(about.title, 100), text: text(about.text, 1000), tags: lines(about.tags, 10, 30), dataWork: lines(about.dataWork, 8, 120), dataTools: lines(about.dataTools, 10, 120), work: lines(about.work, 8, 120),
       skills: (Array.isArray(about.skills) ? about.skills : []).map(skill => ({ name: text(skill?.name, 40), level: Math.min(100, Math.max(0, Math.round(Number(skill?.level) || 0))) })).filter(skill => skill.name).slice(0, 10)
-    }
   });
   res.json({ ok: true });
 }));

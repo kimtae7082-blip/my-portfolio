@@ -1,4 +1,4 @@
-// 소개·이력 내용은 public/resume.json에 있고, 작품 관리 화면의 "내 이력"에서 고칠 수 있습니다. 비어 있는 항목은 화면에 나오지 않습니다.
+// 소개·이력 내용은 public/resume.json과 public/about.json에 있고, 작품 관리 화면의 "내 이력"에서 고칠 수 있습니다. 비어 있는 항목은 화면에 나오지 않습니다.
 document.addEventListener('DOMContentLoaded', async () => {
   const $ = id => document.getElementById(id);
   const el = (tag, className, text) => { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node; };
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         return row;
       }));
     }
-    const about = resume.about;
+    const saved = await fetch('/about.json', { cache: 'no-store' }), about = saved.ok ? await saved.json() : resume.about;
     if (about) {
       $('about-title').textContent = about.title; $('about-text').textContent = about.text;
       $('about-tags').replaceChildren(...about.tags.map(tag => el('span', 'tag', tag)));

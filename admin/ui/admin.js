@@ -22,7 +22,15 @@ function toast(message, bad) {
 }
 
 /* ---------- 목록 ---------- */
-async function refresh() { data = await api('/data'); draw(); await showStatus(); }
+const VERSION = 2; // admin/server.js의 VERSION과 같아야 합니다.
+async function refresh() {
+  data = await api('/data');
+  if (data.version !== VERSION) {
+    document.body.replaceChildren(make('p', { textContent: '예전 관리 창이 아직 켜져 있어요. 검은 창을 모두 닫은 뒤 manage-works.bat을 다시 열어 주세요. 그래야 내용이 지워지지 않아요.', style: 'max-width:560px;margin:80px auto;padding:0 20px;font-size:19px;line-height:1.8' }));
+    return;
+  }
+  draw(); await showStatus();
+}
 async function showStatus() {
   const { changed, ahead, unavailable } = await api('/status'), waiting = changed || ahead;
   $('#publish').disabled = unavailable || !waiting;
