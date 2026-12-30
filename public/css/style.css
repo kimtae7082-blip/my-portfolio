@@ -95,7 +95,7 @@ dialog{width:calc(100% - 32px);max-width:760px;max-height:92vh;overflow:auto;pad
 
 /* 연락처 */
 .contact{border-top:1px solid var(--line)}
-.contact-title{margin:10px 0 22px;font:800 clamp(34px,4vw,46px)/1.2 var(--sans)}
+.contact-title{margin:10px 0 24px;letter-spacing:-.8px;font:800 clamp(25px,3vw,38px)/1.4 var(--sans)}
 .contact-rows{max-width:620px}.contact-rows div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}.contact-rows dt{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--gold);line-height:27px}.contact-rows a{font-weight:600}.contact-rows a:hover{text-decoration:underline;text-underline-offset:4px}
 footer{padding:22px 5%;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 
